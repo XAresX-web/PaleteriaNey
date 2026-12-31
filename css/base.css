@@ -11,15 +11,16 @@
   font-display: swap;
 }
 
+/* Tres colores de marca. Los demás los pone cada sabor en js/datos.js */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --tinta: #160a10;
-  --panel: #231219;
-  --texto: #fff6f0;
-  --suave: #c9b3bc;
-  --rosa: #ff2e74;
-  --linea: #3d2530;
-  --foco: #ffd23f;
+  --blanco: #ffffff;
+  --rosa: #f9c0df;  /* rosa del logotipo */
+  --coral: #f0627c; /* coral del logotipo */
+  --suave: #5d4650;
+  --linea: #ead9e0;
+  --campo: #fdf0f4;
   --titulos: "Anton", "Arial Narrow", Impact, sans-serif;
   --cuerpo: "Manrope", system-ui, sans-serif;
 }
@@ -29,18 +30,19 @@
   -webkit-tap-highlight-color: transparent;
 }
 html {
-  background: var(--tinta);
+  background: var(--blanco);
   scroll-behavior: smooth;
   scroll-padding-top: env(safe-area-inset-top, 0px);
   -webkit-text-size-adjust: 100%;
 }
 body {
   margin: 0;
-  color: var(--texto);
+  color: var(--tinta);
   font: 500 16px/1.5 var(--cuerpo);
   overflow-x: clip;
 }
 h1, h2, h3, p, dl, dd { margin: 0; }
+button, a { touch-action: manipulation; }
 button {
   font: inherit;
   color: inherit;
@@ -49,8 +51,9 @@ button {
 a { color: inherit; }
 [hidden] { display: none !important; }
 :focus-visible {
-  outline: 3px solid var(--foco);
+  outline: 3px solid var(--tinta);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--blanco);
 }
 
 .contenedor {
@@ -69,9 +72,39 @@ a { color: inherit; }
   margin-top: 10px;
 }
 .pie {
-  padding-block: 32px calc(120px + env(safe-area-inset-bottom, 0px));
-  color: var(--suave);
-  font-size: 0.875rem;
+  padding-block: 48px calc(36px + env(safe-area-inset-bottom, 0px));
+  background: var(--blanco);
+  text-align: center;
+  font-weight: 800;
+}
+.pie img { display: block; width: min(230px, 60vw); height: auto; margin: 0 auto 18px; }
+body.con-pedido .pie { padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px)); }
+
+/* Vidrio esmerilado. Se usa solo en tres lugares: la ficha del sabor,
+   la barra del pedido y la tarjeta de Visítanos. */
+.vidrio {
+  background: rgb(255 255 255 / 0.94);
+  color: var(--tinta);
+  border: 1px solid rgb(255 255 255 / 0.75);
+  box-shadow: inset 0 1px 0 #fff, 0 18px 44px rgb(22 10 16 / 0.22);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .vidrio {
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.5));
+    -webkit-backdrop-filter: blur(16px) saturate(1.7);
+    backdrop-filter: blur(16px) saturate(1.7);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .vidrio { background: var(--blanco); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .saltar {
   position: absolute;
@@ -79,7 +112,7 @@ a { color: inherit; }
   top: -80px;
   left: 16px;
   padding: 12px 18px;
-  background: var(--texto);
+  background: var(--blanco);
   color: var(--tinta);
   font-weight: 800;
   border-radius: 12px;

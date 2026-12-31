@@ -1,4 +1,4 @@
-/* Sabores a pantalla completa que se deslizan de lado */
+/* Sabores a pantalla completa. Cada lámina se derrite sobre la carta. */
 .vitrina { position: relative; }
 .vitrina-pista {
   display: flex;
@@ -7,96 +7,100 @@
   scrollbar-width: none;
 }
 .vitrina-pista::-webkit-scrollbar { display: none; }
-.vitrina-pista:focus-visible { outline-offset: -4px; }
+.vitrina-pista:focus-visible { outline-offset: -6px; }
 
 .sabor {
+  --gotas: 120px;
+  /* --d va de -1 a 1 mientras se desliza; la escribe js/vitrina.js */
+  --d: 0;
   flex: 0 0 100%;
   min-width: 0;
   scroll-snap-align: start;
   scroll-snap-stop: always;
   position: relative;
   overflow: hidden;
-  height: 86svh;
-  min-height: 560px;
-  max-height: 1000px;
-  display: flex;
-  align-items: flex-end;
-  background: var(--fondo);
-  color: #fff;
+  height: calc(94svh + 60px);
+  min-height: 680px;
+  max-height: 1080px;
+  background: linear-gradient(var(--fondo) 0 0) top / 100% calc(100% - var(--gotas) + 1px) no-repeat;
 }
-/* --letras es el largo de la palabra: así siempre cabe en el ancho */
+.sabor::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--gotas);
+  background: var(--fondo);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 120'%3E%3Cpath d='M0 0V67A29 29 0 0 0 58 67V21A17 17 0 0 1 92 21V32A20 20 0 0 0 132 32V19A15 15 0 0 1 162 19V83A35 35 0 0 0 232 83V23A19 19 0 0 1 270 23V48A22 22 0 0 0 314 48V18A14 14 0 0 1 342 18V14A26 26 0 0 0 394 14V22A18 18 0 0 1 430 22V57A31 31 0 0 0 492 57V24A20 20 0 0 1 532 24V41A19 19 0 0 0 570 41V19A15 15 0 0 1 600 19V29A33 33 0 0 0 666 29V31A27 27 0 0 1 720 31V0Z'/%3E%3C/svg%3E") 0 0 / auto 100% repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 120'%3E%3Cpath d='M0 0V67A29 29 0 0 0 58 67V21A17 17 0 0 1 92 21V32A20 20 0 0 0 132 32V19A15 15 0 0 1 162 19V83A35 35 0 0 0 232 83V23A19 19 0 0 1 270 23V48A22 22 0 0 0 314 48V18A14 14 0 0 1 342 18V14A26 26 0 0 0 394 14V22A18 18 0 0 1 430 22V57A31 31 0 0 0 492 57V24A20 20 0 0 1 532 24V41A19 19 0 0 0 570 41V19A15 15 0 0 1 600 19V29A33 33 0 0 0 666 29V31A27 27 0 0 1 720 31V0Z'/%3E%3C/svg%3E") 0 0 / auto 100% repeat-x;
+}
+
+/* --letras-n es el largo de la palabra: así siempre cabe en el ancho */
 .sabor-gigante {
   position: absolute;
-  top: 13%;
+  top: 12%;
   inset-inline: 0;
   text-align: center;
-  font: 400 min(calc(170vw / var(--letras)), 58svh)/1 var(--titulos);
+  color: var(--letras);
+  font: 400 min(calc(170vw / var(--letras-n)), 58svh)/1 var(--titulos);
   white-space: nowrap;
+  transform: translateX(calc(var(--d) * -35%));
 }
 .sabor img {
   position: absolute;
   left: 50%;
-  top: 17%;
-  height: 64%;
+  top: 14%;
+  height: 62%;
   width: auto;
-  transform: translateX(-50%) rotate(9deg);
-  filter: drop-shadow(0 30px 28px rgb(0 0 0 / 0.45));
-  animation: flotar 5s ease-in-out infinite alternate;
+  transform: translateX(-50%) rotate(calc(9deg + var(--d) * 50deg));
+  filter: drop-shadow(0 26px 24px rgb(22 10 16 / 0.35));
 }
+.sabor.activa img { animation: flotar 5s ease-in-out infinite alternate; }
 @keyframes flotar { to { translate: 0 -12px; } }
 
-.sabor-info {
-  position: relative;
-  width: 100%;
-  padding-block: 80px 46px;
-  background: linear-gradient(transparent, rgb(0 0 0 / 0.6));
-}
-.sabor-info > div {
+.sabor-ficha {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: calc(var(--gotas) + 34px);
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 32px));
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: center;
   gap: 16px;
+  padding: 16px 16px 16px 22px;
+  border-radius: 28px;
 }
-.sabor-info h2 {
-  font: 400 2rem/1.1 var(--titulos);
+.sabor-ficha h2 {
+  font: 400 1.75rem/1.15 var(--titulos);
   text-transform: uppercase;
 }
-.sabor-info p { font-size: 0.95rem; margin-top: 6px; }
+.sabor-ficha p { margin-top: 4px; font-size: 0.95rem; font-weight: 600; line-height: 1.4; }
 
 .agregar {
   flex: none;
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 12px 20px;
   border: 0;
-  border-radius: 22px;
-  background: #fff;
-  color: var(--tinta);
+  border-radius: 18px;
+  background: var(--tinta);
+  color: var(--blanco);
   font-weight: 800;
   line-height: 1.2;
   transition: transform 0.15s;
 }
 .agregar:active { transform: scale(0.94); }
 .agregar b { font: 400 1.5rem var(--titulos); }
-.agregar .llevas {
-  position: absolute;
-  top: -12px;
-  right: -8px;
-  min-width: 30px;
-  padding: 0 7px;
-  border-radius: 99px;
-  background: var(--foco);
-  font: 800 0.9rem/30px var(--cuerpo);
-  text-align: center;
-}
 
 .puntos {
   position: absolute;
-  inset: auto 0 8px;
+  z-index: 1;
+  inset: auto 0 122px;
   display: flex;
   justify-content: center;
+  color: var(--sobre, var(--tinta));
 }
 .puntos button {
   display: grid;
@@ -109,13 +113,14 @@
 }
 .puntos button::before {
   content: "";
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 9px;
-  background: rgb(255 255 255 / 0.5);
-  transition: width 0.2s;
+  background: currentColor;
+  opacity: 0.5;
+  transition: width 0.2s, opacity 0.2s;
 }
-.puntos [aria-current="true"]::before { width: 28px; background: #fff; }
+.puntos [aria-current="true"]::before { width: 28px; opacity: 1; }
 
 /* Las flechas solo aparecen donde hay ratón; en el celular se desliza */
 .flecha { display: none; }
@@ -123,17 +128,19 @@
   .flecha {
     position: absolute;
     z-index: 2;
-    top: 50%;
+    top: 44%;
     display: grid;
     place-items: center;
     width: 56px;
     height: 56px;
     margin-top: -28px;
-    border: 2px solid #fff;
+    border: 0;
     border-radius: 50%;
     background: var(--tinta);
+    color: var(--blanco);
+    transition: transform 0.15s;
   }
-  .flecha:hover:not(:disabled) { background: #fff; color: var(--tinta); }
+  .flecha:hover { transform: scale(1.1); }
   .flecha:disabled { visibility: hidden; }
   .flecha svg { width: 26px; fill: none; stroke: currentColor; stroke-width: 3; }
   .flecha-antes { left: 24px; }
@@ -141,14 +148,10 @@
 }
 
 @media (min-width: 900px) {
-  .sabor-gigante {
-    top: 10%;
-    font-size: min(calc(155vw / var(--letras)), 56svh);
-  }
-  .sabor img { top: 12%; height: 80%; }
-  .sabor-info { padding-bottom: 56px; }
-  .sabor-info h2 { font-size: 3.2rem; }
-  .sabor-info p { font-size: 1.1rem; }
-  .agregar { padding: 14px 30px; }
-  .agregar b { font-size: 1.9rem; }
+  .sabor-gigante { top: 9%; font-size: min(calc(155vw / var(--letras-n)), 60svh); }
+  .sabor img { top: 8%; height: 76%; }
+  .sabor-ficha { padding: 18px 18px 18px 28px; }
+  .sabor-ficha h2 { font-size: 2.3rem; }
+  .sabor-ficha p { font-size: 1.05rem; }
+  .agregar { padding: 14px 28px; }
 }

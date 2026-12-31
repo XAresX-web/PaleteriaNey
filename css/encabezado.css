@@ -1,4 +1,4 @@
-/* Logo y navegación, encima de la vitrina */
+/* Logotipo y "abierto ahora", encima de la vitrina */
 .encabezado {
   position: absolute;
   inset: 0 0 auto;
@@ -6,36 +6,47 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: calc(16px + env(safe-area-inset-top, 0px));
+  color: var(--sobre, var(--tinta));
+  transition: color 0.3s;
+  padding-top: calc(12px + env(safe-area-inset-top, 0px));
 }
-.logo { font: 400 1.7rem/1 var(--titulos); letter-spacing: 0.02em; }
-.logo small {
-  display: block;
-  font: 800 0.68rem var(--cuerpo);
-  letter-spacing: 0.2em;
-}
-.encabezado nav {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  font-size: 0.9rem;
-  font-weight: 800;
-}
-.encabezado nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  text-decoration: none;
-}
-.encabezado .boton-borde {
-  gap: 0.3em;
-  border: 2px solid;
+.logo { display: flex; align-items: center; gap: 8px; }
+.logo img { display: block; width: auto; height: 62px; transition: filter 0.3s; }
+.logo img + img { height: 48px; margin-top: 8px; }
+/* Sobre fondos oscuros el logotipo se vuelve blanco */
+.encabezado.claro .logo img { filter: brightness(0) invert(1); }
+
+.encabezado nav { display: flex; align-items: center; gap: 24px; font-size: 0.9rem; font-weight: 800; }
+.encabezado nav a { display: inline-flex; align-items: center; gap: 0.3em; min-height: 44px; white-space: nowrap; text-decoration: none; }
+.encabezado .ahora {
+  gap: 9px;
+  padding-inline: 14px 16px;
   border-radius: 99px;
-  padding-inline: 18px;
+  background: var(--tinta);
+  color: var(--blanco);
 }
-.solo-ancho { display: none !important; }
+.ahora::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff8fa3;
+}
+.ahora.abierto::before { background: #58e07d; animation: latir 2s ease-out infinite; }
+@keyframes latir {
+  from { box-shadow: 0 0 0 0 rgb(88 224 125 / 0.7); }
+  70%, to { box-shadow: 0 0 0 10px rgb(88 224 125 / 0); }
+}
+.encabezado .solo-ancho { display: none; }
 
 @media (min-width: 700px) {
-  .solo-ancho { display: inline-flex !important; }
-  .logo { font-size: 2.2rem; }
+  .encabezado .solo-ancho { display: inline-flex; }
+  .logo img { height: 76px; }
+  .logo img + img { height: 58px; }
+}
+@media (max-width: 359px) {
+  .logo { gap: 5px; }
+  .logo img { height: 48px; }
+  .logo img + img { height: 34px; }
+  .encabezado nav { font-size: 0.82rem; }
 }

@@ -1,5 +1,5 @@
 "use strict";
-/* Datos del negocio, "abierto o cerrado" y ficha para buscadores */
+/* Datos del negocio y ficha para buscadores */
 (() => {
   const n = NEY.negocio;
   const poner = (id) => document.getElementById(id);
@@ -17,7 +17,7 @@
 
   poner("direccion").textContent = direccion;
   poner("mapa").href = "https://www.google.com/maps/search/?api=1&query="
-    + encodeURIComponent(`${n.nombre}, ${direccion}`);
+    + encodeURIComponent(direccion);
   poner("horario").innerHTML = NEY.horario
     .map((t) => `<span>${t.texto}</span><span>${hora(t.abre)} a ${hora(t.cierra)}</span>`).join("");
   poner("telefono").textContent = n.telefono;
@@ -25,29 +25,7 @@
   poner("whatsapp").href = NEY.enlaceWhatsApp(`Hola, ${n.nombre}.`);
   poner("eventos").href = NEY.enlaceWhatsApp(`Hola, ${n.nombre}. Quiero preguntar por paletas para un evento.`);
 
-  /* Usa la hora de la paletería, no la del visitante */
-  NEY.estadoAhora = (fecha = new Date()) => {
-    const partes = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
-      timeZone: n.zonaHoraria, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
-    }).formatToParts(fecha).map((p) => [p.type, p.value]));
-    const dia = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(partes.weekday);
-    const ahora = partes.hour * 60 + Number(partes.minute);
-    const nombres = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
-
-    for (let d = 0; d <= 7; d++) {
-      const turno = NEY.horario.find((t) => t.dias.includes((dia + d) % 7));
-      if (!turno) continue;
-      if (d === 0 && ahora >= minutos(turno.cierra)) continue;
-      if (d === 0 && ahora >= minutos(turno.abre)) return `Abierto ahora, cierra a las ${hora(turno.cierra)}`;
-      const cuando = d === 0 ? "hoy" : d === 1 ? "mañana" : `el ${nombres[(dia + d) % 7]}`;
-      return `Cerrado ahora, abre ${cuando} a las ${hora(turno.abre)}`;
-    }
-    return "";
-  };
-  const actualizar = () => document.querySelectorAll("[data-estado]")
-    .forEach((e) => { e.textContent = NEY.estadoAhora(); });
-  actualizar();
-  setInterval(actualizar, 60000);
+  NEY.horas = { hora, minutos };
 
   // Ficha de negocio local que leen Google y otros buscadores
   const DIAS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -57,6 +35,9 @@
     "@context": "https://schema.org",
     "@type": "IceCreamShop",
     name: n.nombre,
+    url: n.sitio,
+    logo: `${n.sitio}img/logo/icono-512.png`,
+    image: `${n.sitio}img/compartir.jpg`,
     telephone: `+${n.whatsapp}`,
     address: {
       "@type": "PostalAddress",

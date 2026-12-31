@@ -2,17 +2,26 @@
 <html lang="es-MX">
 <head>
   <meta charset="utf-8">
-  <title>Paletería NEY</title>
-  <meta name="claude:search" content="Sitio de la heladería Paletería NEY. Los sabores se deslizan a pantalla completa y se arma un pedido de paletas con total, nombre y nota para enviarlo por WhatsApp o copiarlo. Diseño audaz a todo color con paletas ilustradas, para celular y computadora.">
+  <title>Helados Ney</title>
+  <meta name="claude:search" content="Sitio de la heladería Helados Ney, helados y paletas. Los sabores se deslizan a pantalla completa y se arma un pedido de paletas con total, nombre y nota para enviarlo por WhatsApp o copiarlo. Diseño a todo color: cada sabor tiene su tono, el fondo se derrite y una barra de vidrio va guardando las paletas elegidas. Un letrero animado dice si está abierto y cuánto falta para cerrar.">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Paletas de agua y de leche en Santa Anita, Jalisco. Elige tus sabores, arma tu pedido y envíalo por WhatsApp.">
-  <meta name="theme-color" content="#160a10">
+  <meta name="theme-color" content="#f04a12">
+  <link rel="canonical" href="https://heladosney.com/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
-  <meta property="og:title" content="Paletería NEY">
+  <meta property="og:site_name" content="Helados Ney">
+  <meta property="og:url" content="https://heladosney.com/">
+  <meta property="og:title" content="Helados Ney">
   <meta property="og:description" content="Paletas de agua y de leche. Arma tu pedido y envíalo por WhatsApp.">
+  <meta property="og:image" content="https://heladosney.com/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" type="image/webp" href="img/miniaturas/fresa.webp">
+  <link rel="icon" type="image/png" href="img/logo/icono-192.png">
+  <link rel="apple-touch-icon" href="img/logo/icono-180.png">
+  <link rel="manifest" href="manifest.json">
   <link rel="preload" as="image" type="image/webp" href="img/paletas/mango.webp">
 
   <link rel="stylesheet" href="css/base.css">
@@ -20,16 +29,21 @@
   <link rel="stylesheet" href="css/vitrina.css">
   <link rel="stylesheet" href="css/carta.css">
   <link rel="stylesheet" href="css/visitanos.css">
+  <link rel="stylesheet" href="css/horario.css">
   <link rel="stylesheet" href="css/pedido.css">
 </head>
 <body>
   <a class="saltar" href="#sabores">Ir a los sabores</a>
 
-  <header class="encabezado contenedor">
-    <h1 class="logo">NEY<small>PALETERÍA</small></h1>
+  <header class="encabezado contenedor" id="encabezado">
+    <h1 class="logo">
+      <img src="img/logo/emblema.svg" alt="" width="327" height="428">
+      <img src="img/logo/ney.svg" alt="" width="328" height="226">
+      <span class="oculto">Helados Ney, helados y paletas</span>
+    </h1>
     <nav aria-label="Principal">
-      <a class="solo-ancho" href="#visitanos">Visítanos</a>
-      <a class="boton-borde" href="#sabores">Ver los <span id="num-sabores">sabores</span></a>
+      <a class="solo-ancho" href="#sabores">Ver los <span id="num-sabores">sabores</span></a>
+      <a class="ahora" href="#visitanos" id="ahora" hidden></a>
     </nav>
   </header>
 
@@ -47,12 +61,14 @@
     </section>
 
     <!-- Carta: js/carta.js crea un grupo por cada categoría de js/datos.js -->
-    <section class="carta contenedor" id="sabores" aria-labelledby="titulo-carta">
-      <h2 class="titulo" id="titulo-carta">Arma tu pedido</h2>
-      <p class="entrada">Toca + en los sabores que quieras.</p>
-      <div class="carta-grupos" id="carta"></div>
+    <section class="carta" id="sabores" aria-labelledby="titulo-carta">
+      <div class="contenedor carta-cabeza">
+        <h2 class="titulo" id="titulo-carta">Arma tu pedido</h2>
+        <p class="entrada">Toca una paleta y se va a tu congelador.</p>
+      </div>
+      <div id="carta"></div>
       <noscript>
-        <p class="entrada">Para armar tu pedido activa JavaScript, o llámanos al <a href="tel:+523921024214">392 102 4214</a>.</p>
+        <p class="entrada contenedor">Para armar tu pedido activa JavaScript, o llámanos al <a href="tel:+523921024214">392 102 4214</a>.</p>
       </noscript>
     </section>
 
@@ -61,9 +77,27 @@
       <div class="contenedor visitanos-rejilla">
         <div>
           <h2 class="titulo" id="titulo-visita">Visítanos</h2>
-          <p class="estado" data-estado></p>
+          <!-- Letrero y paleta de tiempo: js/horario.js -->
+          <div class="turno" id="turno">
+            <button type="button" class="letrero" id="letrero" aria-hidden="true" tabindex="-1">
+              <span class="letrero-tabla">
+                <span class="cara cara-abierto">Abierto</span>
+                <span class="cara cara-cerrado">Cerrado</span>
+              </span>
+            </button>
+            <p class="turno-texto"><strong id="turno-titulo"></strong><span id="turno-detalle"></span></p>
+            <div class="tiempo" id="tiempo" aria-hidden="true">
+              <div class="tiempo-paleta"><i class="tiempo-hielo"></i><i class="tiempo-gota"></i></div>
+              <div class="tiempo-horas"><span id="tiempo-abre"></span><span id="tiempo-cierra"></span></div>
+            </div>
+          </div>
         </div>
-        <dl>
+        <div class="abanico" aria-hidden="true">
+          <img src="img/paletas/limon.webp" alt="" width="440" height="780" loading="lazy">
+          <img src="img/paletas/vainilla.webp" alt="" width="440" height="780" loading="lazy">
+          <img src="img/paletas/mango.webp" alt="" width="440" height="780" loading="lazy">
+        </div>
+        <dl class="vidrio">
           <div>
             <dt>Dirección</dt>
             <dd id="direccion"></dd>
@@ -91,15 +125,19 @@
     </section>
   </main>
 
-  <footer class="pie contenedor">Paletería NEY</footer>
+  <footer class="pie">
+    <img src="img/logo/logo.svg" alt="Ney, helados y paletas" width="630" height="760" loading="lazy">
+    <p>heladosney.com</p>
+  </footer>
 
-  <!-- Barra fija del pedido -->
-  <div class="barra">
-    <div aria-live="polite">
+  <!-- El congelador: aparece con la primera paleta -->
+  <div class="barra vidrio" id="barra">
+    <div class="congelador" id="congelador" aria-hidden="true"></div>
+    <div class="barra-texto" aria-live="polite">
       <strong id="barra-total">Tu pedido</strong>
       <span id="barra-cuenta">Aún sin paletas</span>
     </div>
-    <button type="button" id="barra-boton">Elegir sabores</button>
+    <button type="button" id="barra-boton">Ver pedido</button>
   </div>
 
   <!-- Resumen antes de enviar -->
@@ -114,7 +152,7 @@
     <p class="resumen-total"><span>Total</span><strong id="resumen-total"></strong></p>
     <label for="nombre">Tu nombre (opcional)</label>
     <input id="nombre" type="text" maxlength="60" autocomplete="name">
-    <label for="nota">Nota para la paletería (opcional)</label>
+    <label for="nota">Nota para tu pedido (opcional)</label>
     <textarea id="nota" rows="2" maxlength="300" placeholder="Por ejemplo: paso a las 6"></textarea>
     <p class="estado" data-estado></p>
     <a class="enviar" id="enviar" target="_blank" rel="noopener">Enviar por WhatsApp</a>
@@ -132,6 +170,7 @@
   <script src="js/vitrina.js" defer></script>
   <script src="js/carta.js" defer></script>
   <script src="js/visitanos.js" defer></script>
+  <script src="js/horario.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>
