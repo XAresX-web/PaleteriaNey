@@ -1,0 +1,41 @@
+/* Logo y navegación, encima de la vitrina */
+.encabezado {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: calc(16px + env(safe-area-inset-top, 0px));
+}
+.logo { font: 400 1.7rem/1 var(--titulos); letter-spacing: 0.02em; }
+.logo small {
+  display: block;
+  font: 800 0.68rem var(--cuerpo);
+  letter-spacing: 0.2em;
+}
+.encabezado nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+.encabezado nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.encabezado .boton-borde {
+  gap: 0.3em;
+  border: 2px solid;
+  border-radius: 99px;
+  padding-inline: 18px;
+}
+.solo-ancho { display: none !important; }
+
+@media (min-width: 700px) {
+  .solo-ancho { display: inline-flex !important; }
+  .logo { font-size: 2.2rem; }
+}

@@ -1,0 +1,154 @@
+/* Sabores a pantalla completa que se deslizan de lado */
+.vitrina { position: relative; }
+.vitrina-pista {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.vitrina-pista::-webkit-scrollbar { display: none; }
+.vitrina-pista:focus-visible { outline-offset: -4px; }
+
+.sabor {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  position: relative;
+  overflow: hidden;
+  height: 86svh;
+  min-height: 560px;
+  max-height: 1000px;
+  display: flex;
+  align-items: flex-end;
+  background: var(--fondo);
+  color: #fff;
+}
+/* --letras es el largo de la palabra: así siempre cabe en el ancho */
+.sabor-gigante {
+  position: absolute;
+  top: 13%;
+  inset-inline: 0;
+  text-align: center;
+  font: 400 min(calc(170vw / var(--letras)), 58svh)/1 var(--titulos);
+  white-space: nowrap;
+}
+.sabor img {
+  position: absolute;
+  left: 50%;
+  top: 17%;
+  height: 64%;
+  width: auto;
+  transform: translateX(-50%) rotate(9deg);
+  filter: drop-shadow(0 30px 28px rgb(0 0 0 / 0.45));
+  animation: flotar 5s ease-in-out infinite alternate;
+}
+@keyframes flotar { to { translate: 0 -12px; } }
+
+.sabor-info {
+  position: relative;
+  width: 100%;
+  padding-block: 80px 46px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.6));
+}
+.sabor-info > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+.sabor-info h2 {
+  font: 400 2rem/1.1 var(--titulos);
+  text-transform: uppercase;
+}
+.sabor-info p { font-size: 0.95rem; margin-top: 6px; }
+
+.agregar {
+  flex: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 22px;
+  background: #fff;
+  color: var(--tinta);
+  font-weight: 800;
+  line-height: 1.2;
+  transition: transform 0.15s;
+}
+.agregar:active { transform: scale(0.94); }
+.agregar b { font: 400 1.5rem var(--titulos); }
+.agregar .llevas {
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  min-width: 30px;
+  padding: 0 7px;
+  border-radius: 99px;
+  background: var(--foco);
+  font: 800 0.9rem/30px var(--cuerpo);
+  text-align: center;
+}
+
+.puntos {
+  position: absolute;
+  inset: auto 0 8px;
+  display: flex;
+  justify-content: center;
+}
+.puntos button {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.puntos button::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 0.5);
+  transition: width 0.2s;
+}
+.puntos [aria-current="true"]::before { width: 28px; background: #fff; }
+
+/* Las flechas solo aparecen donde hay ratón; en el celular se desliza */
+.flecha { display: none; }
+@media (min-width: 700px) and (hover: hover) {
+  .flecha {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-top: -28px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--tinta);
+  }
+  .flecha:hover:not(:disabled) { background: #fff; color: var(--tinta); }
+  .flecha:disabled { visibility: hidden; }
+  .flecha svg { width: 26px; fill: none; stroke: currentColor; stroke-width: 3; }
+  .flecha-antes { left: 24px; }
+  .flecha-despues { right: 24px; }
+}
+
+@media (min-width: 900px) {
+  .sabor-gigante {
+    top: 10%;
+    font-size: min(calc(155vw / var(--letras)), 56svh);
+  }
+  .sabor img { top: 12%; height: 80%; }
+  .sabor-info { padding-bottom: 56px; }
+  .sabor-info h2 { font-size: 3.2rem; }
+  .sabor-info p { font-size: 1.1rem; }
+  .agregar { padding: 14px 30px; }
+  .agregar b { font-size: 1.9rem; }
+}

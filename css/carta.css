@@ -1,0 +1,63 @@
+/* Lista de sabores con botones de cantidad (también la usa el resumen) */
+.carta { padding-block: 64px; }
+.carta h3 {
+  margin-top: 36px;
+  font: 400 1.7rem var(--titulos);
+  text-transform: uppercase;
+  color: var(--rosa);
+}
+.lista {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.lista li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--linea);
+}
+.lista img { width: 40px; height: auto; }
+.lista-nombre {
+  flex: 1;
+  min-width: 0;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.lista-nombre small {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--suave);
+}
+.cantidad { display: flex; align-items: center; gap: 4px; }
+.cantidad button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--panel);
+  font-size: 1.4rem;
+  line-height: 1;
+  transition: transform 0.15s;
+}
+.cantidad button:active:not(:disabled) { transform: scale(0.92); }
+.cantidad button:disabled { opacity: 0.45; cursor: default; }
+.cantidad [data-agregar] { background: var(--rosa); color: var(--tinta); }
+.cantidad output {
+  width: 34px;
+  text-align: center;
+  font: 400 1.3rem var(--titulos);
+}
+
+@media (min-width: 900px) {
+  .carta { padding-block: 104px; }
+  .carta-grupos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+  }
+  .carta .lista img { width: 48px; }
+  .carta .lista-nombre { font-size: 1.1rem; }
+}

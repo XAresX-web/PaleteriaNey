@@ -1,0 +1,95 @@
+/* Fuentes, colores y reglas que comparte todo el sitio */
+@font-face {
+  font-family: "Anton";
+  src: url("../fonts/anton.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("../fonts/manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --tinta: #160a10;
+  --panel: #231219;
+  --texto: #fff6f0;
+  --suave: #c9b3bc;
+  --rosa: #ff2e74;
+  --linea: #3d2530;
+  --foco: #ffd23f;
+  --titulos: "Anton", "Arial Narrow", Impact, sans-serif;
+  --cuerpo: "Manrope", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html {
+  background: var(--tinta);
+  scroll-behavior: smooth;
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  color: var(--texto);
+  font: 500 16px/1.5 var(--cuerpo);
+  overflow-x: clip;
+}
+h1, h2, h3, p, dl, dd { margin: 0; }
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+.titulo {
+  font: 400 clamp(3rem, 15vw, 6rem)/0.98 var(--titulos);
+  text-transform: uppercase;
+}
+.entrada {
+  color: var(--suave);
+  margin-top: 10px;
+}
+.pie {
+  padding-block: 32px calc(120px + env(safe-area-inset-bottom, 0px));
+  color: var(--suave);
+  font-size: 0.875rem;
+}
+.saltar {
+  position: absolute;
+  z-index: 10;
+  top: -80px;
+  left: 16px;
+  padding: 12px 18px;
+  background: var(--texto);
+  color: var(--tinta);
+  font-weight: 800;
+  border-radius: 12px;
+}
+.saltar:focus { top: calc(12px + env(safe-area-inset-top, 0px)); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
