@@ -16,7 +16,7 @@
   };
 
   poner("direccion").textContent = direccion;
-  poner("mapa").href = "https://www.google.com/maps/search/?api=1&query="
+  poner("mapa").href = n.mapa || "https://www.google.com/maps/search/?api=1&query="
     + encodeURIComponent(direccion);
   poner("horario").innerHTML = NEY.horario
     .map((t) => `<span>${t.texto}</span><span>${hora(t.abre)} a ${hora(t.cierra)}</span>`).join("");
@@ -27,32 +27,52 @@
 
   NEY.horas = { hora, minutos };
 
-  // Ficha de negocio local que leen Google y otros buscadores
+  if (n.resenas) {
+    const a = document.createElement("a");
+    a.href = n.resenas;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Déjanos una reseña";
+    poner("mapa").after(a);
+  }
+
+  const precios = NEY.productos.flatMap((p) => p.tamanos ? p.tamanos.map((t) => t.precio) : p.precio);
+  const rango = `$${Math.min(...precios)} a $${Math.max(...precios)}`;
+
+  // Pone al día la ficha de index.html con los datos, el menú y los precios
   const DIAS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  const ficha = document.createElement("script");
-  ficha.type = "application/ld+json";
-  ficha.textContent = JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "IceCreamShop",
+  const ficha = JSON.parse(poner("ficha").textContent);
+  const negocio = ficha["@graph"].find((x) => x["@type"] === "IceCreamShop");
+  Object.assign(negocio, {
     name: n.nombre,
-    url: n.sitio,
-    logo: `${n.sitio}img/logo/icono-512.png`,
-    image: `${n.sitio}img/compartir.jpg`,
+    alternateName: n.otrosNombres,
     telephone: `+${n.whatsapp}`,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: n.calle,
-      addressLocality: n.localidad,
-      addressRegion: n.estado,
-      postalCode: n.cp,
-      addressCountry: "MX",
-    },
+    priceRange: `${rango} MXN`,
     openingHoursSpecification: NEY.horario.map((t) => ({
       "@type": "OpeningHoursSpecification",
       dayOfWeek: t.dias.map((d) => DIAS[d]),
       opens: t.abre,
       closes: t.cierra,
     })),
+    hasMenu: {
+      "@type": "Menu",
+      name: "Menú",
+      url: `${n.sitio}#sabores`,
+      hasMenuSection: NEY.menu.flatMap((c) => c.grupos).map((g) => ({
+        "@type": "MenuSection",
+        name: g.nombre,
+        hasMenuItem: g.productos.map((p) => ({
+          "@type": "MenuItem",
+          name: p.nombre,
+          image: `${n.sitio}img/productos/${p.id}.webp`,
+          offers: (p.tamanos || [{ precio: p.precio }]).map((t) => ({
+            "@type": "Offer", ...(t.nombre && { name: t.nombre }), price: t.precio, priceCurrency: "MXN",
+          })),
+        })),
+      })),
+    },
   });
-  document.head.append(ficha);
+  if (n.mapa) negocio.hasMap = n.mapa;
+  if (n.redes.length) negocio.sameAs = n.redes;
+  poner("ficha").textContent = JSON.stringify(ficha);
 })();

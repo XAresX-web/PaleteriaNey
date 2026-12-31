@@ -1,0 +1,44 @@
+/* Preguntas frecuentes */
+.preguntas { padding-block: 64px 32px; }
+.preguntas .titulo { font-size: clamp(2.8rem, 13vw, 5rem); margin-bottom: 20px; }
+.preguntas details { border-bottom: 2px solid var(--tinta); }
+.preguntas summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 60px;
+  padding-block: 12px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
+}
+.preguntas summary::-webkit-details-marker { display: none; }
+/* Un palito que gira: + cerrado, − abierto */
+.preguntas summary::after {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background:
+    linear-gradient(var(--coral) 0 0) center / 20px 5px no-repeat,
+    linear-gradient(var(--coral) 0 0) center / 5px 20px no-repeat;
+  transition: rotate 0.25s;
+}
+.preguntas [open] summary::after {
+  rotate: 180deg;
+  background: linear-gradient(var(--coral) 0 0) center / 20px 5px no-repeat;
+}
+.preguntas p { max-width: 62ch; padding-bottom: 20px; }
+.preguntas a { font-weight: 800; text-underline-offset: 3px; }
+
+@media (min-width: 900px) {
+  .preguntas {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 72px;
+    padding-block: 104px 56px;
+  }
+}

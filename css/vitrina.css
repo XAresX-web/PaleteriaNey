@@ -51,10 +51,14 @@
   top: 14%;
   height: 62%;
   width: auto;
-  transform: translateX(-50%) rotate(calc(9deg + var(--d) * 50deg));
+  max-width: 84vw;
+  object-fit: contain;
+  transform: translateX(-50%) rotate(calc(var(--giro, 9deg) + var(--d) * 50deg));
   filter: drop-shadow(0 26px 24px rgb(22 10 16 / 0.35));
 }
 .sabor.activa img { animation: flotar 5s ease-in-out infinite alternate; }
+/* Vasos y bolsas son más anchos que una paleta: un poco más chicos */
+.en-vaso img { top: 15%; height: 54%; }
 @keyframes flotar { to { translate: 0 -12px; } }
 
 .sabor-ficha {
@@ -150,6 +154,7 @@
 @media (min-width: 900px) {
   .sabor-gigante { top: 9%; font-size: min(calc(155vw / var(--letras-n)), 60svh); }
   .sabor img { top: 8%; height: 76%; }
+  .sabor.en-vaso img { top: 9%; height: 64%; }
   .sabor-ficha { padding: 18px 18px 18px 28px; }
   .sabor-ficha h2 { font-size: 2.3rem; }
   .sabor-ficha p { font-size: 1.05rem; }

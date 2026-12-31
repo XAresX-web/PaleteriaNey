@@ -1,46 +1,93 @@
-/* La carta: una franja de color por sabor, como vitrina de paletería */
+/* La carta: pestañas y una franja de color por producto */
 .carta { padding-block: 8px 72px; }
-.carta-cabeza { padding-bottom: 8px; }
-.carta h3 {
-  padding-block: 36px 12px;
-  font: 400 2rem/1.1 var(--titulos);
-  text-transform: uppercase;
+.carta-cabeza { padding-bottom: 20px; }
+.carta h3 { font: 400 2rem/1.1 var(--titulos); text-transform: uppercase; }
+#carta > h3 { padding-block: 28px 6px; }
+
+/* Se quedan arriba mientras recorres la carta */
+.pestanas {
+  position: sticky;
+  z-index: 4;
+  top: 0;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 20px 10px;
+  background: var(--blanco);
 }
-.franjas {
+.pestanas::-webkit-scrollbar { display: none; }
+.pestanas button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 4px 18px 4px 10px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--campo);
+  font-size: 0.95rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+.pestanas img { width: 32px; height: 38px; object-fit: contain; }
+.pestanas [aria-selected="true"] { background: var(--tinta); color: var(--blanco); }
+.pestanas [aria-selected="true"] img { animation: brinco 0.45s cubic-bezier(0.3, 1.8, 0.5, 1); }
+@keyframes brinco { from { transform: scale(0.6) rotate(-20deg); } }
+
+.grupo-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 20px;
+  padding-block: 26px 14px;
+}
+.franjas + .grupo-cabeza { padding-top: 52px; }
+.tarifa { font: 400 2rem/1.1 var(--titulos); }
+.tarifas {
   list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  font-weight: 700;
 }
+.tarifas b { font: 400 1.3rem/1.3 var(--titulos); margin-left: 3px; }
+
+/* Las franjas se estiran para que la última fila no deje huecos */
+.franjas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
 .franja {
   position: relative;
+  flex: 1 0 50%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  padding: 24px 16px 18px;
+  padding: 22px 14px 16px;
+  overflow: clip;
   background: var(--fondo);
   color: var(--sobre);
 }
 .franja img {
   display: block;
-  width: auto;
+  width: 100%;
   height: 210px;
-  margin: 0 auto 16px;
-  filter: drop-shadow(0 14px 12px rgb(22 10 16 / 0.28));
+  object-fit: contain;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 14px 12px rgb(22 10 16 / 0.26));
   transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
-.franja h4 {
-  margin: auto 0 0;
-  font: 400 1.4rem/1.15 var(--titulos);
-}
+.franja h4 { margin: auto 0 0; font: 400 1.35rem/1.15 var(--titulos); text-wrap: balance; }
 .franja .precio { margin-top: 2px; font-weight: 800; }
-.franja:has([data-agregar]:active) img { transform: scale(0.94); }
+.franja:has([data-agregar]:active, [data-elegir]:active) img { transform: scale(0.94); }
 
-/* Las paletas suben al entrar en pantalla. Solo donde el navegador
+/* Las imágenes suben al entrar en pantalla. Solo donde el navegador
    lo hace con el scroll mismo; en los demás se ven quietas. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .franja { overflow: clip; }
     .franja img {
       animation: subir-paleta linear both;
       animation-timeline: view();
@@ -72,9 +119,12 @@
 .franja .cantidad { margin-top: 12px; border-radius: 14px; background: var(--blanco); color: var(--tinta); }
 .franja .cantidad button { background: none; }
 .franja [data-quitar] { position: relative; z-index: 1; }
-.franja [data-agregar]::after { content: ""; position: absolute; inset: 0; }
-.franja [data-agregar]:focus-visible { outline: none; box-shadow: none; }
-.franja [data-agregar]:focus-visible::after { outline: 4px solid var(--sobre); outline-offset: -8px; }
+.franja [data-agregar]::after,
+.franja .elegir::after { content: ""; position: absolute; inset: 0; }
+.franja [data-agregar]:focus-visible,
+.franja .elegir:focus-visible { outline: none; box-shadow: none; }
+.franja [data-agregar]:focus-visible::after,
+.franja .elegir:focus-visible::after { outline: 4px solid var(--sobre); outline-offset: -8px; }
 .franja .palabra { display: none; font: 800 1rem var(--cuerpo); }
 .franja.vacia .cantidad { background: none; box-shadow: inset 0 0 0 2px var(--sobre); color: var(--sobre); }
 .franja.vacia [data-quitar],
@@ -83,20 +133,40 @@
 .franja.vacia .palabra { display: inline; }
 .franja.vacia [data-agregar] { flex: 1; }
 
+.franja .elegir {
+  min-height: 44px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--blanco);
+  color: var(--tinta);
+  font-weight: 800;
+}
+.franja .llevas {
+  display: inline-block;
+  min-width: 24px;
+  margin-left: 8px;
+  padding-inline: 6px;
+  border-radius: 99px;
+  background: var(--tinta);
+  color: var(--blanco);
+  font-size: 0.85rem;
+  line-height: 24px;
+}
+
 @media (hover: hover) {
-  .franja:hover img { transform: translateY(-10px) rotate(-5deg); }
+  .franja:hover img { transform: translateY(-10px) rotate(-4deg); }
   .franja.vacia:hover .cantidad { background: var(--blanco); color: var(--tinta); box-shadow: none; }
 }
 @media (min-width: 700px) {
-  .franjas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .franja { padding: 32px 20px 22px; }
-  .franja img { height: 270px; }
+  .franja { flex-basis: 25%; padding: 30px 18px 20px; }
+  .franja img { height: 260px; }
 }
 @media (min-width: 1080px) {
   .carta { padding-bottom: 112px; }
   .carta-cabeza { padding-top: 16px; }
-  .franjas { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .franja { padding-top: 44px; }
-  .franja img { height: clamp(270px, 24vw, 380px); margin-bottom: 24px; }
-  .franja h4 { font-size: 1.55rem; }
+  .pestanas { justify-content: center; padding-block: 14px; }
+  .franja { flex-basis: calc(100% / var(--por-fila)); padding-top: 40px; }
+  .franja img { height: clamp(250px, 23vw, 350px); margin-bottom: 22px; }
+  .franja h4 { font-size: 1.5rem; }
 }

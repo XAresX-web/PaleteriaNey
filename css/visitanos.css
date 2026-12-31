@@ -17,6 +17,7 @@
   transform-origin: 50% 100%;
   filter: drop-shadow(0 20px 18px rgb(22 10 16 / 0.3));
 }
+.abanico img { object-fit: contain; }
 .abanico img:nth-child(1) { transform: rotate(-20deg); }
 .abanico img:nth-child(3) { transform: rotate(20deg); }
 

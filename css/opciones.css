@@ -1,0 +1,90 @@
+/* Hoja para elegir tamaño, toppings o qué quitar */
+.opciones {
+  width: min(520px, 100%);
+  max-width: none;
+  max-height: 92dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 28px 28px 0 0;
+  background: var(--blanco);
+  color: var(--tinta);
+  overflow: hidden;
+}
+.opciones[open] { display: flex; flex-direction: column; animation: subir 0.25s ease-out; }
+.opciones::backdrop { background: rgb(22 10 16 / 0.6); }
+html:has(.opciones[open]) { overflow: hidden; }
+.opciones-cuerpo { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+
+.opciones-cabeza {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 190px;
+  padding: 0 72px 0 24px;
+  background: var(--fondo);
+  color: var(--sobre);
+}
+.opciones-cabeza img {
+  width: 128px;
+  height: 166px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 10px rgb(22 10 16 / 0.28));
+}
+.opciones[open] .opciones-cabeza img { animation: brinco 0.5s cubic-bezier(0.3, 1.8, 0.5, 1); }
+.opciones-cabeza h2 { font: 400 2rem/1.1 var(--titulos); text-wrap: balance; }
+.opciones-cabeza h2:focus { outline: none; box-shadow: none; }
+.opciones-cabeza p { font-weight: 700; }
+.opciones-cabeza .redondo { position: absolute; top: 16px; right: 16px; background: var(--blanco); color: var(--tinta); }
+
+.opciones form { padding: 4px 20px 20px; }
+.opciones fieldset { margin: 20px 0 0; padding: 0; border: 0; min-width: 0; }
+.opciones legend { padding: 0; margin-bottom: 10px; font-size: 1.05rem; font-weight: 800; }
+.opciones legend small { font-size: 0.9rem; font-weight: 600; color: var(--suave); }
+.opciones label { position: relative; cursor: pointer; }
+.opciones input { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: pointer; }
+.opciones label:has(:focus-visible) span { outline: 3px solid var(--tinta); outline-offset: 2px; }
+
+.tamanos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tamanos span {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--campo);
+  font-weight: 800;
+}
+.tamanos b { font: 400 1.5rem/1.2 var(--titulos); }
+.tamanos :checked + span { background: var(--tinta); color: var(--blanco); }
+
+.fichas { display: flex; flex-wrap: wrap; gap: 8px; }
+.fichas span {
+  display: block;
+  padding: 11px 16px;
+  border-radius: 99px;
+  background: var(--campo);
+  font-weight: 700;
+  line-height: 1.4;
+  transition: background 0.15s;
+}
+.fichas-mas :checked + span { background: var(--coral); color: var(--tinta); }
+/* Quitar: empieza todo incluido; lo tachado no va */
+.fichas-sin span { background: var(--rosa); }
+.fichas-sin :checked + span { background: var(--blanco); box-shadow: inset 0 0 0 2px var(--linea); color: var(--suave); text-decoration: line-through; text-decoration-thickness: 2px; }
+
+.opciones-pie {
+  display: flex;
+  gap: 12px;
+  padding: 12px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--linea);
+}
+.opciones-pie .cantidad { border-radius: 18px; background: var(--campo); }
+.opciones-pie .cantidad button { height: 56px; background: none; }
+.opciones-pie .cantidad button:disabled { opacity: 0.35; }
+.opciones-pie .enviar { flex: 1; margin: 0; border: 0; }
+
+@media (min-width: 700px) {
+  .opciones { margin: auto; border-radius: 28px; }
+}

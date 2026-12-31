@@ -5,26 +5,25 @@
   const puntos = document.getElementById("puntos");
   const antes = document.getElementById("antes");
   const despues = document.getElementById("despues");
-  const destacados = NEY.sabores.filter((s) => s.vitrina);
+  const destacados = NEY.vitrina.map((v) => ({ ...v, p: NEY.producto(v.id) })).filter((v) => v.p);
 
-  pista.innerHTML = destacados.map((s, i) => `
-    <article class="sabor" style="--fondo: ${s.fondo}; --letras: ${s.vitrina.letras}; --letras-n: ${s.vitrina.palabra.length}">
-      <p class="sabor-gigante" aria-hidden="true">${s.vitrina.palabra}</p>
-      <img src="img/paletas/${s.id}.webp" alt="Paleta: ${s.nombre}" width="440" height="780"
-        ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>
+  pista.innerHTML = destacados.map(({ p, ...v }, i) => `
+    <article class="sabor${v.giro < 9 ? " en-vaso" : ""}" style="--fondo: ${p.fondo}; --letras: ${v.letras}; --letras-n: ${v.palabra.length}; --giro: ${v.giro}deg">
+      <p class="sabor-gigante" aria-hidden="true">${v.palabra}</p>
+      <img src="img/vitrina/${p.id}.webp" alt="${NEY.nombreCompleto(p)}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>
       <div class="sabor-ficha vidrio">
         <div>
-          <h2>${s.nombre}</h2>
-          <p>${s.vitrina.frase}</p>
+          <h2>${v.titulo || p.nombre}</h2>
+          <p>${v.frase}</p>
         </div>
-        <button type="button" class="agregar" data-agregar="${s.id}" aria-label="Agregar ${s.nombre}, $${s.precio}">
-          Agregar<b>$${s.precio}</b>
+        <button type="button" class="agregar" data-${NEY.conOpciones(p) ? "elegir" : "agregar"}="${p.id}" aria-label="${NEY.conOpciones(p) ? "Elegir" : "Agregar"} ${NEY.nombreCompleto(p)}, ${NEY.textoPrecio(p)}">
+          ${NEY.conOpciones(p) ? "Elegir" : "Agregar"}<b>$${NEY.desde(p)}</b>
         </button>
       </div>
     </article>`).join("");
 
   puntos.innerHTML = destacados
-    .map((s) => `<button type="button" aria-label="Ver ${s.nombre}"></button>`).join("");
+    .map((s) => `<button type="button" aria-label="Ver ${s.p.nombre}"></button>`).join("");
 
   const actual = () => Math.round(pista.scrollLeft / pista.clientWidth);
   const suave = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
@@ -44,14 +43,14 @@
     const i = Math.max(0, Math.min(destacados.length - 1, actual()));
     if (i === ultimo) return;
     ultimo = i;
-    const sobre = NEY.textoSobre(destacados[i].fondo);
+    const sobre = NEY.textoSobre(destacados[i].p.fondo);
     const encabezado = document.getElementById("encabezado");
     encabezado.style.setProperty("--sobre", sobre);
     encabezado.classList.toggle("claro", sobre === "#ffffff");
     // Solo flota la paleta que se ve: ahorra batería en el celular
     [...pista.children].forEach((l, j) => l.classList.toggle("activa", i === j));
     puntos.style.setProperty("--sobre", sobre);
-    colorNavegador.content = destacados[i].fondo;
+    colorNavegador.content = destacados[i].p.fondo;
     [...puntos.children].forEach((p, j) => p.setAttribute("aria-current", i === j));
     antes.disabled = i <= 0;
     despues.disabled = i >= destacados.length - 1;
