@@ -14,27 +14,42 @@
 .opciones[open] { display: flex; flex-direction: column; animation: subir 0.25s ease-out; }
 .opciones::backdrop { background: rgb(22 10 16 / 0.6); }
 html:has(.opciones[open]) { overflow: hidden; }
-.opciones-cuerpo { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+/* "auto" y no "1": Safari deja en cero la altura de esta parte si se usa flex: 1 */
+.opciones-cuerpo { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 
 .opciones-cabeza {
   position: relative;
   display: flex;
   align-items: center;
   gap: 18px;
-  height: 190px;
+  height: 150px;
+  touch-action: none; /* se arrastra hacia abajo para cerrar */
   padding: 0 72px 0 24px;
   background: var(--fondo);
   color: var(--sobre);
 }
 .opciones-cabeza img {
-  width: 128px;
-  height: 166px;
+  width: 108px;
+  height: 132px;
   object-fit: contain;
   filter: drop-shadow(0 12px 10px rgb(22 10 16 / 0.28));
 }
 .opciones[open] .opciones-cabeza img { animation: brinco 0.5s cubic-bezier(0.3, 1.8, 0.5, 1); }
 .opciones-cabeza h2 { font: 400 2rem/1.1 var(--titulos); text-wrap: balance; }
 .opciones-cabeza h2:focus { outline: none; box-shadow: none; }
+/* Barrita que indica que se puede arrastrar */
+.opciones-cabeza::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 44px;
+  height: 5px;
+  margin-left: -22px;
+  border-radius: 9px;
+  background: currentColor;
+  opacity: 0.45;
+}
 .opciones-cabeza p { font-weight: 700; }
 .opciones-cabeza .redondo { position: absolute; top: 16px; right: 16px; background: var(--blanco); color: var(--tinta); }
 
@@ -51,6 +66,7 @@ html:has(.opciones[open]) { overflow: hidden; }
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  min-height: 60px;
   padding: 12px 16px;
   border-radius: 16px;
   background: var(--campo);
@@ -58,6 +74,38 @@ html:has(.opciones[open]) { overflow: hidden; }
 }
 .tamanos b { font: 400 1.5rem/1.2 var(--titulos); }
 .tamanos :checked + span { background: var(--tinta); color: var(--blanco); }
+
+.tamanos i { font-style: normal; }
+.tamanos small { display: block; font-size: 0.85rem; font-weight: 600; }
+.tamanos.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tamanos.tres span { display: block; text-align: center; padding-inline: 6px; }
+.opciones-info { margin-top: 16px; font-weight: 600; color: var(--suave); }
+
+/* Un espacio por bola: tocas uno y eliges su sabor abajo */
+.bolas { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 12px; }
+.bolas button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 6px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--campo);
+  line-height: 1.25;
+}
+.bolas img { width: 62px; height: 62px; object-fit: cover; object-position: 50% 0; border-radius: 50%; background: var(--rosa); margin-bottom: 6px; }
+.bolas small { font-size: 0.8rem; font-weight: 600; }
+.bolas b { font-size: 0.92rem; text-wrap: balance; }
+.bolas [aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--tinta); }
+.sabores button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--campo);
+  font-weight: 700;
+}
+.sabores [aria-pressed="true"] { background: var(--tinta); color: var(--blanco); }
 
 .fichas { display: flex; flex-wrap: wrap; gap: 8px; }
 .fichas span {
@@ -74,7 +122,17 @@ html:has(.opciones[open]) { overflow: hidden; }
 .fichas-sin span { background: var(--rosa); }
 .fichas-sin :checked + span { background: var(--blanco); box-shadow: inset 0 0 0 2px var(--linea); color: var(--suave); text-decoration: line-through; text-decoration-thickness: 2px; }
 
+/* Aviso de que hay más opciones abajo */
+.opciones-pie::before {
+  content: "";
+  position: absolute;
+  inset: -29px 0 auto;
+  height: 28px;
+  background: linear-gradient(rgb(255 255 255 / 0), var(--blanco));
+  pointer-events: none;
+}
 .opciones-pie {
+  position: relative;
   display: flex;
   gap: 12px;
   padding: 12px 20px calc(16px + env(safe-area-inset-bottom, 0px));
@@ -87,4 +145,7 @@ html:has(.opciones[open]) { overflow: hidden; }
 
 @media (min-width: 700px) {
   .opciones { margin: auto; border-radius: 28px; }
+  .opciones-cabeza { height: 190px; }
+  .opciones-cabeza::before { display: none; }
+  .opciones-cabeza img { width: 128px; height: 166px; }
 }

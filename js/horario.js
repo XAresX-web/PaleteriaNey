@@ -64,7 +64,7 @@
     el("ahora").classList.toggle("abierto", e.abierto);
     el("ahora").hidden = false;
     document.querySelectorAll("[data-estado]").forEach((x) => {
-      x.textContent = `${e.abierto ? "Abierto" : "Cerrado"}. ${e.titulo}.`;
+      x.textContent = `${e.abierto ? "Abierto" : "Cerrado"}. ${e.titulo}`;
     });
   }
   actualizar();

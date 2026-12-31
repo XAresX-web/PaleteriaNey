@@ -2,16 +2,16 @@
 /* El pedido: renglones, total, mensaje y memoria.
    No toca la pantalla; avisa con NEY.pedido.alCambiar().
 
-   Un renglón = producto + tamaño + lo que se agrega + lo que se quita.
+   Un renglón = producto + tamaño + sabor de cada bola + lo que se agrega + lo que se quita.
    Dos nieves de fresa con distinto topping son dos renglones. */
 NEY.pedido = (() => {
   const CLAVE = "ney-pedido-2";
   const MAXIMO = 99; // por renglón
-  let renglones = []; // { id, tam, mas: [], sin: [], n }
-  const datos = { nombre: "", nota: "" };
+  let renglones = []; // { id, tam, bolas: [], mas: [], sin: [], n }
+  const datos = { nombre: "", nota: "", entrega: "recoger", direccion: "" };
   const oyentes = [];
 
-  const claveDe = (r) => [r.id, r.tam || "", r.mas.join("+"), r.sin.join("+")].join("|");
+  const claveDe = (r) => [r.id, r.tam || "", r.bolas.join("+"), r.mas.join("+"), r.sin.join("+")].join("|");
 
   /* Deja solo opciones que existen hoy en el menú; si el producto ya no está, null */
   function limpiar(r) {
@@ -20,8 +20,15 @@ NEY.pedido = (() => {
     if (!p || !(n > 0)) return null;
     if (p.tamanos && !p.tamanos.some((t) => t.id === r.tam)) return null;
     const validos = (lista, elegidos) => (lista || []).filter((x) => Array.isArray(elegidos) && elegidos.includes(x));
+    // Una bola por espacio; las que falten son del sabor principal.
+    // En orden de menú, para que "fresa y oreo" sea igual que "oreo y fresa".
+    const caben = p.tamanos?.find((t) => t.id === r.tam)?.bolas || 0;
+    const sabores = NEY.saboresDe(p).map((x) => x.id);
+    const bolas = Array.from({ length: caben }, (_, i) => sabores.includes(r.bolas?.[i]) ? r.bolas[i] : p.id)
+      .sort((a, b) => sabores.indexOf(a) - sabores.indexOf(b));
     return {
-      id: p.id,
+      id: bolas.length && !bolas.includes(p.id) ? bolas[0] : p.id,
+      bolas,
       tam: p.tamanos ? r.tam : "",
       mas: validos(p.agregar?.lista, r.mas),
       sin: validos(p.quitar?.lista, r.sin),
@@ -34,6 +41,8 @@ NEY.pedido = (() => {
     renglones = (Array.isArray(g.renglones) ? g.renglones : []).map(limpiar).filter(Boolean);
     datos.nombre = String(g.nombre || "");
     datos.nota = String(g.nota || "");
+    datos.direccion = String(g.direccion || "");
+    if (g.entrega === "domicilio") datos.entrega = "domicilio";
   } catch { /* sin memoria disponible: el pedido funciona igual */ }
 
   function avisar() {
@@ -48,11 +57,25 @@ NEY.pedido = (() => {
     const base = p.tamanos ? p.tamanos.find((t) => t.id === tam).precio : p.precio;
     return base + mas.length * (p.agregar?.precio || 0);
   }
-  function detalle({ id, tam, mas, sin }) {
+  /* "Fresa", o "2 de fresa y 1 de oreo" si se combinaron sabores */
+  function titulo({ id, bolas }) {
+    const distintas = [...new Set(bolas)];
+    if (distintas.length < 2) return NEY.producto(id).nombre;
+    const partes = distintas.map((x) => {
+      const n = bolas.filter((b) => b === x).length;
+      return bolas.length === distintas.length ? NEY.producto(x).nombre : `${n} de ${NEY.producto(x).nombre}`;
+    });
+    return `${partes.slice(0, -1).join(", ")} y ${partes.at(-1)}`;
+  }
+  function detalle({ id, tam, bolas, mas, sin }) {
     const p = NEY.producto(id);
+    const aparte = bolas.length ? p.agregar.servir.filter((x) => mas.includes(x)) : [];
+    const extras = mas.filter((x) => !aparte.includes(x));
     return [
       p.tamanos && p.tamanos.find((t) => t.id === tam).nombre.toLowerCase(),
-      mas.length && `con ${mas.join(", ").toLowerCase()}`,
+      bolas.length && `${bolas.length} bolas`,
+      bolas.length && `en ${aparte[0]?.toLowerCase() || "vaso"}`,
+      extras.length && `con ${extras.join(", ").toLowerCase()}`,
       sin.length && `sin ${sin.join(", ").toLowerCase()}`,
     ].filter(Boolean).join(", ");
   }
@@ -62,7 +85,7 @@ NEY.pedido = (() => {
     datos,
     precioUnitario,
     renglones: () => renglones.map((r) => ({
-      ...r, clave: claveDe(r), producto: NEY.producto(r.id), detalle: detalle(r), importe: precioUnitario(r) * r.n,
+      ...r, clave: claveDe(r), producto: NEY.producto(r.id), titulo: titulo(r), detalle: detalle(r), importe: precioUnitario(r) * r.n,
     })),
     cantidad: (id) => renglones.filter((r) => r.id === id).reduce((n, r) => n + r.n, 0),
     piezas: () => renglones.reduce((n, r) => n + r.n, 0),
@@ -93,9 +116,13 @@ NEY.pedido = (() => {
     mensaje() {
       const partes = [`Hola, ${NEY.negocio.nombre}. Quiero pedir:`];
       for (const r of this.renglones()) {
-        partes.push(`${r.n} x ${NEY.nombreCompleto(r.producto)}${r.detalle ? ` (${r.detalle})` : ""} - $${r.importe}`);
+        partes.push(`${r.n} x ${r.producto.tipo ? `${r.producto.tipo}: ` : ""}${r.titulo}${r.detalle ? ` (${r.detalle})` : ""} - $${r.importe}`);
       }
-      partes.push(`Total: $${this.total()}`);
+      const domicilio = datos.entrega === "domicilio";
+      partes.push(`Total: $${this.total()}${domicilio ? " + envío" : ""}`);
+      partes.push(domicilio
+        ? `Entrega: a domicilio. ${datos.direccion.trim() ? `Dirección: ${datos.direccion.trim()}` : "Te mando mi ubicación por aquí"}. ¿Cuánto sale el envío?`
+        : "Entrega: paso a recoger");
       if (datos.nombre.trim()) partes.push(`A nombre de: ${datos.nombre.trim()}`);
       if (datos.nota.trim()) partes.push(`Nota: ${datos.nota.trim()}`);
       return partes.join("\n");

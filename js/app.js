@@ -26,7 +26,7 @@
   const renglon = (r) => `
     <li data-renglon="${r.clave}">
       <img src="img/miniaturas/${r.id}.webp" alt="">
-      <span class="lista-nombre">${r.producto.nombre}<small>${[r.producto.tipo, r.detalle].filter(Boolean).join(", ")}</small><small class="importe">$${r.importe}</small></span>
+      <span class="lista-nombre">${r.titulo}<small>${[r.producto.tipo, r.detalle].filter(Boolean).join(", ")}</small><small class="importe">$${r.importe}</small></span>
       <div class="cantidad">
         <button type="button" data-menos aria-label="Quitar uno: ${NEY.nombreCompleto(r.producto)}">−</button>
         <output>${r.n}</output>
@@ -88,7 +88,9 @@
     el("barra-cuenta").textContent = piezas ? `${piezas} ${piezas > 1 ? "productos" : "producto"}` : "";
 
     el("resumen-total").textContent = total;
+    el("resumen-envio").hidden = pedido.datos.entrega !== "domicilio";
     el("mensaje").value = pedido.mensaje();
+    el("enviar").textContent = `Enviar por WhatsApp, ${total}`;
     el("enviar").href = NEY.enlaceWhatsApp(pedido.mensaje());
     if (!piezas && resumen.open) resumen.close();
   }
@@ -132,6 +134,16 @@
     resumen.scrollTop = 0;
     el("titulo-resumen").focus({ preventScroll: true });
   });
+  // Recoger o a domicilio: la dirección solo aparece si hace falta
+  const verEntrega = () => { el("a-domicilio").hidden = pedido.datos.entrega !== "domicilio"; };
+  for (const radio of todos('[name="entrega"]')) {
+    radio.checked = radio.value === pedido.datos.entrega;
+    radio.addEventListener("change", () => { pedido.escribir("entrega", radio.value); verEntrega(); });
+  }
+  verEntrega();
+  el("direccion-envio").value = pedido.datos.direccion;
+  el("direccion-envio").addEventListener("input", (e) => pedido.escribir("direccion", e.target.value));
+
   for (const campo of ["nombre", "nota"]) {
     el(campo).addEventListener("input", (e) => pedido.escribir(campo, e.target.value));
   }

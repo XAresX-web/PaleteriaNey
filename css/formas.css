@@ -1,0 +1,222 @@
+/* Pide como quieras: reparto, apps y app propia */
+.formas > .titulo { padding-bottom: 24px; }
+
+/* ---------- 1. Reparto. --p va de 0 (local) a 1 (casa) ---------- */
+.reparto { background: #ffd23f; overflow: hidden; padding-bottom: 36px; }
+.escena { position: relative; height: 270px; margin-inline: -20px; }
+.escena img { display: block; height: auto; }
+.local,
+.casa,
+.bolsa { position: absolute; bottom: 62px; transition: transform 0.55s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.3s; }
+.local { left: 10px; width: 42%; max-width: 230px; transform-origin: 0 100%; }
+.casa { right: 10px; width: 37%; max-width: 205px; }
+.bolsa { z-index: 1; right: 13%; bottom: 26px; width: 27%; max-width: 150px; transform: translateY(40px) scale(0.3); opacity: 0; }
+.camino {
+  position: absolute;
+  inset: auto 0 0;
+  height: 74px;
+  background:
+    repeating-linear-gradient(90deg, #fff 0 26px, transparent 0 52px) 0 50% / 100% 5px no-repeat,
+    #f0a92a;
+}
+.moto {
+  --ancho: clamp(120px, 33%, 180px);
+  position: absolute;
+  z-index: 1;
+  bottom: 16px;
+  left: calc(8px + var(--p, 0) * (100% - var(--ancho) - 16px));
+  width: var(--ancho);
+  filter: drop-shadow(0 8px 5px rgb(22 10 16 / 0.28));
+}
+.moto img { width: 100%; }
+.rueda .moto img { animation: rodar 0.22s linear infinite alternate; }
+@keyframes rodar { to { transform: translateY(-2px) rotate(-1deg); } }
+.llego .casa { animation: brincar 0.5s ease-out; }
+@keyframes brincar { 40% { transform: scale(1.09, 0.95); } 70% { transform: scale(0.97, 1.05); } }
+
+/* La moto es un control deslizante: este input la mueve y no se ve */
+#recorrido {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  width: 100%;
+  height: 130px;
+  margin: 0;
+  opacity: 0;
+  cursor: grab;
+  touch-action: pan-y;
+}
+#recorrido:active { cursor: grabbing; }
+.escena:has(#recorrido:focus-visible) .moto { outline: 3px solid var(--tinta); outline-offset: 4px; border-radius: 12px; }
+
+/* Paso por él: la casa y la moto salen, el local crece y aparece la bolsa */
+.reparto[data-modo="recoger"] .casa { transform: translateX(140%); }
+.reparto[data-modo="recoger"] .moto { visibility: hidden; }
+.reparto[data-modo="recoger"] #recorrido { display: none; }
+.reparto[data-modo="recoger"] .local { transform: scale(1.12); }
+.reparto[data-modo="recoger"] .bolsa { transform: none; opacity: 1; }
+
+.cambio {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  max-width: 420px;
+  margin-top: 20px;
+  padding: 5px;
+  border-radius: 20px;
+  background: var(--blanco);
+}
+.cambio button { min-height: 50px; border: 0; border-radius: 15px; background: none; font-weight: 800; transition: background 0.2s, color 0.2s; }
+.cambio [aria-pressed="true"] { background: var(--tinta); color: var(--blanco); }
+.reparto h3,
+.forma h3 { font: 400 2.1rem/1.1 var(--titulos); text-transform: uppercase; }
+.reparto h3 { margin-top: 22px; }
+.reparto p,
+.forma p { max-width: 42ch; margin-top: 8px; font-weight: 600; }
+.reparto p { min-height: 3em; }
+
+.forma-boton {
+  display: inline-grid;
+  place-items: center;
+  min-height: 52px;
+  margin-top: 18px;
+  padding-inline: 24px;
+  border-radius: 16px;
+  background: var(--tinta);
+  color: var(--blanco);
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+.forma-boton.claro { background: var(--blanco); color: var(--tinta); padding-inline: 18px; }
+
+/* ---------- 2. Apps ---------- */
+.formas-bandas { display: grid; }
+.forma { padding: 36px 20px; overflow: hidden; color: var(--blanco); }
+.forma-apps { background: #5a3fd6; }
+.apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+.apps button { padding: 0; border: 0; background: none; font-weight: 800; line-height: 2.6; }
+.apps span {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 26%;
+  background: var(--color);
+  box-shadow: inset 0 -7px 0 rgb(22 10 16 / 0.16), 0 14px 24px rgb(22 10 16 / 0.3);
+  transition: transform 0.3s cubic-bezier(0.3, 1.8, 0.5, 1), box-shadow 0.2s;
+}
+.apps img { position: absolute; inset: 9% 11% 13%; width: 78%; height: 78%; object-fit: contain; transition: transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1); }
+.apps .oficial { inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 26%; }
+/* Fondo blanco: así también cabe completo un logo que no sea cuadrado */
+.apps span:has(.oficial) { background: var(--blanco); overflow: hidden; }
+.apps button:active span { transform: scale(0.92); }
+.apps [aria-pressed="true"] span { transform: translateY(-8px); box-shadow: inset 0 -7px 0 rgb(22 10 16 / 0.16), 0 0 0 4px var(--blanco); }
+.apps [aria-pressed="true"] img:not(.oficial) { transform: scale(1.22) rotate(-6deg); }
+.app-aviso { min-height: 76px; margin-top: 14px; }
+.app-aviso > :first-child { animation: abrir-ficha 0.25s ease-out; }
+.app-aviso:not(:empty) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 12px 12px 18px;
+  border-radius: 20px;
+  background: var(--blanco);
+  color: var(--tinta);
+}
+.app-aviso p { margin: 0; line-height: 1.35; }
+.app-aviso a,
+.app-aviso button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding-inline: 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--tinta);
+  color: var(--blanco);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* ---------- 3. La app de Ney ---------- */
+.forma-propia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 0;
+  background: #0e7c5b;
+}
+.forma-propia > div { padding-bottom: 36px; }
+.forma .pronto {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 5px 14px;
+  border-radius: 99px;
+  background: #ffd23f;
+  color: var(--tinta);
+  font-weight: 800;
+}
+.telefono {
+  align-self: end;
+  width: 158px;
+  height: 292px;
+  padding: 0;
+  border: 7px solid var(--tinta);
+  border-bottom: 0;
+  border-radius: 32px 32px 0 0;
+  background: var(--blanco);
+  color: var(--tinta);
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgb(22 10 16 / 0.35);
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.telefono:active { transform: scale(0.97) rotate(-1.5deg); }
+.pantallas { display: flex; width: 300%; height: 100%; transition: transform 0.55s cubic-bezier(0.5, 0, 0.15, 1); }
+.pantallas[data-pantalla="1"] { transform: translateX(-33.333%); }
+.pantallas[data-pantalla="2"] { transform: translateX(-66.666%); }
+.pantalla { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 22px 10px 12px; }
+.pantalla b { font: 400 1.15rem/1.15 var(--titulos); }
+.menu > span { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; margin-top: 12px; }
+.menu i { display: grid; place-items: center; height: 98px; border-radius: 14px; }
+.menu img { width: 80%; height: 82px; object-fit: contain; }
+.producto { background: var(--fondo); }
+.producto img { width: 100%; height: 150px; object-fit: contain; margin-bottom: 10px; filter: drop-shadow(0 8px 8px rgb(22 10 16 / 0.25)); }
+.producto em {
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 12px;
+  background: var(--tinta);
+  color: var(--blanco);
+  font: 800 0.9rem/40px var(--cuerpo);
+}
+.camino-app { justify-content: center; gap: 14px; background: var(--rosa); }
+.camino-app img { width: 118%; }
+.camino-app u { width: 84%; height: 10px; border-radius: 9px; background: linear-gradient(90deg, var(--coral) 70%, var(--blanco) 0); }
+
+@media (hover: hover) {
+  .apps button:hover span { transform: translateY(-6px); }
+  .telefono:hover { transform: translateY(-6px); }
+}
+@media (min-width: 900px) {
+  .reparto { padding-block: 24px 48px; }
+  .reparto-rejilla { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: 56px; }
+  .escena { height: 380px; margin: 0; }
+  .camino { border-radius: 24px; }
+  .local { width: 38%; max-width: 280px; }
+  .casa { width: 33%; max-width: 240px; }
+  .bolsa { right: 20%; max-width: 170px; }
+  .moto { --ancho: clamp(150px, 29%, 210px); }
+  .formas-bandas { grid-template-columns: 1fr 1fr; }
+  .forma { padding: 56px max(36px, calc((100vw - 1200px) / 2 + 20px)); }
+  .forma-apps { padding-right: 56px; }
+  .forma-propia { padding-left: 56px; padding-bottom: 0; }
+  .reparto h3,
+  .forma h3 { font-size: 2.8rem; }
+  .apps { max-width: 440px; gap: 20px; }
+  .app-aviso { max-width: 440px; }
+  .telefono { width: 200px; height: 360px; }
+  .menu i { height: 124px; }
+}

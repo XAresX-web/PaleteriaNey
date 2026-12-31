@@ -1,8 +1,5 @@
 /* Letrero que se voltea y paleta que se acaba según la hora */
-.turno {
-  margin-top: 28px;
-  max-width: 440px;
-}
+.turno { margin-top: 28px; max-width: 440px; }
 
 .letrero {
   display: block;
@@ -58,68 +55,30 @@
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
-.cara-abierto {
-  background: #1f7a35;
-}
-.cara-cerrado {
-  background: var(--tinta);
-  transform: rotateY(180deg);
-}
-.turno.abierto .letrero-tabla {
-  transform: none;
-}
+.cara-abierto { background: #1f7a35; }
+.cara-cerrado { background: var(--tinta); transform: rotateY(180deg); }
+.turno.abierto .letrero-tabla { transform: none; }
 
 /* Al llegar a la sección: el letrero se mece y, si está abierto, se voltea */
-.turno.visto .letrero {
-  animation: mecer 2.6s ease-out;
-}
-.turno.visto.abierto .letrero-tabla {
-  animation: voltear 0.8s 0.35s cubic-bezier(0.4, 1.4, 0.5, 1) backwards;
-}
+.turno.visto .letrero { animation: mecer 2.6s ease-out; }
+.turno.visto.abierto .letrero-tabla { animation: voltear 0.8s 0.35s cubic-bezier(0.4, 1.4, 0.5, 1) backwards; }
 @keyframes mecer {
-  0% {
-    rotate: 0deg;
-  }
-  12% {
-    rotate: 11deg;
-  }
-  32% {
-    rotate: -8deg;
-  }
-  52% {
-    rotate: 5deg;
-  }
-  72% {
-    rotate: -2.5deg;
-  }
-  88% {
-    rotate: 1deg;
-  }
-  100% {
-    rotate: 0deg;
-  }
+  0% { rotate: 0deg; }
+  12% { rotate: 11deg; }
+  32% { rotate: -8deg; }
+  52% { rotate: 5deg; }
+  72% { rotate: -2.5deg; }
+  88% { rotate: 1deg; }
+  100% { rotate: 0deg; }
 }
-@keyframes voltear {
-  from {
-    transform: rotateY(180deg);
-  }
-}
+@keyframes voltear { from { transform: rotateY(180deg); } }
 
-.turno-texto {
-  margin-top: 14px;
-}
-.turno-texto strong {
-  display: block;
-  font: 400 1.9rem/1.2 var(--titulos);
-}
-.turno-texto span {
-  font-weight: 700;
-}
+.turno-texto { margin-top: 14px; }
+.turno-texto strong { display: block; font: 400 1.9rem/1.2 var(--titulos); }
+.turno-texto span { font-weight: 700; }
 
 /* La paleta acostada: lo que queda de hielo es lo que falta para cerrar */
-.tiempo {
-  margin-top: 16px;
-}
+.tiempo { margin-top: 16px; }
 .tiempo-paleta {
   position: relative;
   height: 58px;
@@ -143,25 +102,17 @@
   width: var(--queda, 100%);
   min-width: 14px;
   border-radius: 29px 12px 12px 29px;
-  background:
-    linear-gradient(#ff8b9f 0 16px, transparent 0) 0 12px / 100% 6px no-repeat,
-    var(--coral);
+  background: linear-gradient(#ff8b9f 0 16px, transparent 0) 0 12px / 100% 6px no-repeat, var(--coral);
   transition: width 1.4s 0.5s cubic-bezier(0.5, 0, 0.2, 1);
 }
 /* Con el turno empezado, la orilla izquierda está mordida */
 .turno.abierto .tiempo-hielo {
   border-radius: 0 12px 12px 0;
-  -webkit-mask: radial-gradient(circle at 0 50%, transparent 10px, #000 10.6px)
-    0 0 / 100% 19.34px;
-  mask: radial-gradient(circle at 0 50%, transparent 10px, #000 10.6px) 0 0 /
-    100% 19.34px;
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent 10px, #000 10.6px) 0 0 / 100% 19.34px;
+  mask: radial-gradient(circle at 0 50%, transparent 10px, #000 10.6px) 0 0 / 100% 19.34px;
 }
-.turno:not(.visto) .tiempo-hielo {
-  width: 100%;
-}
-.tiempo-gota {
-  display: none;
-}
+.turno:not(.visto) .tiempo-hielo { width: 100%; }
+.tiempo-gota { display: none; }
 .turno.abierto.visto .tiempo-gota {
   display: block;
   position: absolute;
@@ -175,20 +126,9 @@
   animation: gotear 2.6s 2s ease-in infinite backwards;
 }
 @keyframes gotear {
-  0% {
-    translate: 0 0;
-    scale: 0;
-  }
-  35% {
-    translate: 0 2px;
-    scale: 1;
-  }
-  80%,
-  100% {
-    translate: 0 34px;
-    scale: 0.7;
-    opacity: 0;
-  }
+  0% { translate: 0 0; scale: 0; }
+  35% { translate: 0 2px; scale: 1; }
+  80%, 100% { translate: 0 34px; scale: 0.7; opacity: 0; }
 }
 .tiempo-horas {
   display: flex;
@@ -197,12 +137,8 @@
   font-size: 0.9rem;
   font-weight: 700;
 }
-.turno.cerrado .tiempo {
-  display: none;
-}
+.turno.cerrado .tiempo { display: none; }
 
 @media (min-width: 900px) {
-  .turno-texto strong {
-    font-size: 2.3rem;
-  }
+  .turno-texto strong { font-size: 2.3rem; }
 }

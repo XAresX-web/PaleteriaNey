@@ -5,7 +5,7 @@
   <title>Paletería Ney en Santa Anita, Tlaquepaque | Paletas y nieves</title>
   <meta name="claude:search" content="Sitio de Paletería Ney, en Santa Anita, Tlaquepaque. Muestra el menú completo por categorías: paletas de agua y de leche, nieves, aguas frescas, snacks y congelados. Se elige tamaño y toppings, y el pedido sale por WhatsApp. Diseño a todo color con productos ilustrados en 3D, una barra de vidrio que guarda lo elegido y un letrero animado de abierto o cerrado.">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Paletería y heladería en Santa Anita, Tlaquepaque: paletas de agua y de leche, nieves, aguas frescas, tostilocos, biónicos y fresas con crema. Pide por WhatsApp.">
+  <meta name="description" content="Paletería y heladería en Santa Anita, Tlaquepaque: paletas de agua y de leche, nieves, aguas frescas, tostilocos y fresas con crema. Recoge o pide a domicilio.">
   <meta name="theme-color" content="#f04a12">
   <link rel="canonical" href="https://heladosney.com/">
   <meta property="og:type" content="website">
@@ -20,11 +20,19 @@
   <meta property="og:image:alt" content="Logotipo de Ney junto a una paleta, una nieve, un agua fresca y tostilocos">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Icono: .ico para navegadores viejos, .svg para los modernos, PNG para el resto y para iPhone -->
-  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <!-- Iconos. No cambies estas direcciones: Google pide que sean siempre las mismas -->
+  <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
   <link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="favicon-144.png" type="image/png" sizes="144x144">
+  <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="apple-touch-icon-152.png" sizes="152x152">
+  <link rel="apple-touch-icon" href="apple-touch-icon-167.png" sizes="167x167">
   <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#160a10">
   <meta name="apple-mobile-web-app-title" content="Paletería Ney">
   <link rel="manifest" href="manifest.json">
   <link rel="preload" as="image" type="image/webp" href="img/vitrina/a-mango-chamoy.webp">
@@ -33,6 +41,7 @@
   <link rel="stylesheet" href="css/encabezado.css">
   <link rel="stylesheet" href="css/vitrina.css">
   <link rel="stylesheet" href="css/carta.css">
+  <link rel="stylesheet" href="css/formas.css">
   <link rel="stylesheet" href="css/visitanos.css">
   <link rel="stylesheet" href="css/horario.css">
   <link rel="stylesheet" href="css/preguntas.css">
@@ -171,6 +180,57 @@
       </noscript>
     </section>
 
+    <!-- Formas de pedir: js/formas.js. Las apps y sus enlaces están en js/datos.js -->
+    <section class="formas" id="pedir" aria-labelledby="titulo-formas">
+      <h2 class="titulo contenedor" id="titulo-formas">Pide como quieras</h2>
+
+      <!-- 1. Reparto local o recoger -->
+      <div class="reparto" id="reparto" data-modo="domicilio">
+        <div class="contenedor reparto-rejilla">
+          <div class="escena">
+            <img class="local" src="img/reparto/local.webp" alt="" width="480" height="430" loading="lazy">
+            <img class="casa" src="img/reparto/casa.webp" alt="" width="440" height="450" loading="lazy">
+            <img class="bolsa" src="img/reparto/bolsa.webp" alt="" width="330" height="500" loading="lazy">
+            <div class="camino"></div>
+            <div class="moto" aria-hidden="true"><img src="img/reparto/moto.webp" alt="" width="520" height="370" loading="lazy"></div>
+            <input type="range" id="recorrido" min="0" max="100" value="0" aria-label="Mueve la moto del local a tu casa">
+          </div>
+          <div class="reparto-texto">
+            <div class="cambio" role="group" aria-label="Forma de entrega">
+              <button type="button" data-modo-boton="domicilio" aria-pressed="true">A domicilio</button>
+              <button type="button" data-modo-boton="recoger" aria-pressed="false">Paso por él</button>
+            </div>
+            <h3 id="paso">Preparamos tu pedido</h3>
+            <p id="paso-detalle">Reparto local. La tarifa se confirma al hacer tu pedido, según tu ubicación.</p>
+            <a class="forma-boton" id="armar" href="#sabores">Armar mi pedido</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="formas-bandas">
+        <!-- 2. Apps de reparto -->
+        <div class="forma forma-apps">
+          <h3>En tus apps</h3>
+          <p>Toca la que uses.</p>
+          <div class="apps" id="apps"><b>Rappi</b> <b>DiDi Food</b> <b>Uber Eats</b></div>
+          <div class="app-aviso" id="app-aviso" role="status"></div>
+        </div>
+
+        <!-- 3. App propia -->
+        <div class="forma forma-propia">
+          <div>
+            <p class="pronto">Próximamente</p>
+            <h3>La app de Ney</h3>
+            <p>Tus antojos a un toque, directo con nosotros.</p>
+            <a class="forma-boton claro" id="avisame" href="https://wa.me/523921024214" target="_blank" rel="noopener">Avísame cuando salga</a>
+          </div>
+          <button type="button" class="telefono" id="app-demo" aria-label="Ver otra pantalla de la app">
+            <span class="pantallas" id="pantallas" data-pantalla="0" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- Visítanos: js/visitanos.js pone los datos del negocio -->
     <section class="visitanos" id="visitanos" aria-labelledby="titulo-visita">
       <div class="contenedor visitanos-rejilla">
@@ -240,7 +300,7 @@
         </details>
         <details>
           <summary>¿Venden nieve por litro?</summary>
-          <p>Sí. El medio litro cuesta $65 y el litro $110. También hay sencilla de $30 y doble de $50. Sabores: gansito, oreo, chocochip, chocolate, nuez, fresa, mantequilla, chicle, limón, yogurt con arándano y yogurt natural.</p>
+          <p>Sí. El medio litro cuesta $65 y el litro $110. También hay sencilla de $30 con 2 bolas y doble de $50 con 3 bolas; puedes combinar sabores. Van en vaso, y el cono, la canasta o cada topping cuesta $8 extra. Sabores: gansito, oreo, chocochip, chocolate, nuez, fresa, mantequilla, chicle, limón, yogurt con arándano y yogurt natural.</p>
         </details>
         <details>
           <summary>¿Qué más hay además de paletas y nieves?</summary>
@@ -249,6 +309,10 @@
         <details>
           <summary>¿Cómo hago un pedido?</summary>
           <p>Toca lo que quieras, elige tamaño o toppings, abre tu pedido y envíalo por WhatsApp. El mensaje ya lleva los productos, las cantidades y el total.</p>
+        </details>
+        <details>
+          <summary>¿Tienen servicio a domicilio?</summary>
+          <p>Sí. Hacemos reparto local y la tarifa se confirma al hacer tu pedido, según tu ubicación. También estamos en Rappi, DiDi Food y Uber Eats.</p>
         </details>
         <details>
           <summary>¿Venden paletas para fiestas y eventos?</summary>
@@ -282,7 +346,17 @@
       </button>
     </div>
     <ul class="lista" id="resumen-lista"></ul>
-    <p class="resumen-total"><span>Total</span><strong id="resumen-total"></strong></p>
+    <p class="resumen-total"><span>Total<small id="resumen-envio" hidden>más el envío, te lo confirmamos</small></span><strong id="resumen-total"></strong></p>
+    <fieldset class="entrega">
+      <legend>¿Cómo lo quieres?</legend>
+      <label><input type="radio" name="entrega" value="recoger"><span>Paso a recoger</span></label>
+      <label><input type="radio" name="entrega" value="domicilio"><span>A domicilio</span></label>
+    </fieldset>
+    <div id="a-domicilio" hidden>
+      <label for="direccion-envio">Tu dirección</label>
+      <textarea id="direccion-envio" rows="2" maxlength="200" autocomplete="street-address" placeholder="Calle, número, colonia y referencias"></textarea>
+      <p class="ayuda">Al recibir tu pedido te confirmamos la tarifa de envío según tu ubicación. También puedes mandarla por WhatsApp.</p>
+    </div>
     <label for="nombre">Tu nombre (opcional)</label>
     <input id="nombre" type="text" maxlength="60" autocomplete="name">
     <label for="nota">Nota para tu pedido (opcional)</label>
@@ -330,6 +404,7 @@
   <script src="js/opciones.js" defer></script>
   <script src="js/visitanos.js" defer></script>
   <script src="js/horario.js" defer></script>
+  <script src="js/formas.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>
