@@ -38,10 +38,18 @@ fonts/                Anton y Manrope (licencia SIL Open Font)
 - **Colores de marca:** variables al inicio de `css/base.css`.
 - **Más o menos vidrio:** clase `.vidrio` en `css/base.css`. Se usa solo en tres lugares; conviene no agregarla en más.
 
-## Publicar en heladosney.com
+## Publicar en Vercel
 
-1. Sube el contenido de esta carpeta a Cloudflare Pages, Netlify o tu hosting, con `index.html` en la raíz.
-2. Conecta ahí el dominio `heladosney.com` y activa HTTPS.
-3. Da de alta el sitio en Google Search Console y envía `https://heladosney.com/sitemap.xml`.
+1. Entra a tu cuenta y arrastra `heladosney.zip` a https://vercel.com/drop. Nombre del proyecto: `heladosney`.
+2. En el proyecto: Settings > Domains > Add Existing. Agrega `heladosney.com` y `www.heladosney.com`.
+3. Deja `heladosney.com` como principal y `www` redirigiendo hacia él. Así está configurado el sitio.
+4. Copia los registros A y CNAME que muestre Vercel al DNS de donde compraste el dominio.
+5. Da de alta el sitio en Google Search Console y envía `https://heladosney.com/sitemap.xml`.
 
-El dominio ya está puesto en `index.html`, `js/datos.js`, `robots.txt` y `sitemap.xml`.
+Para actualizar: abre el proyecto en Vercel y arrastra ahí la carpeta completa. No uses vercel.com/drop otra vez, porque crea un proyecto nuevo.
+
+`vercel.json` define la memoria del navegador: las imágenes se guardan un día. Si cambias una foto y quieres que se vea al instante, ponle otro nombre.
+
+## Iconos
+
+`favicon.ico`, `favicon.svg`, `favicon-96.png` y `apple-touch-icon.png` deben quedarse en la raíz, junto a `index.html`. Los de Android están en `img/logo/`.
