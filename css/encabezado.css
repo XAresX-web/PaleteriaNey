@@ -101,29 +101,3 @@
     font-size: 0.82rem;
   }
 }
-
-/* Celular: espacio para el enlace "Menú" */
-@media (max-width: 699px) {
-  .encabezado nav {
-    gap: 14px;
-  }
-}
-@media (max-width: 419px) {
-  .encabezado nav {
-    gap: 8px;
-    font-size: 0.8rem;
-  }
-  .encabezado .ahora {
-    gap: 6px;
-    padding-inline: 10px 11px;
-  }
-  .logo {
-    gap: 4px;
-  }
-  .logo img {
-    height: clamp(40px, 13vw, 52px);
-  }
-  .logo img + img {
-    height: clamp(27px, 9vw, 38px);
-  }
-}
