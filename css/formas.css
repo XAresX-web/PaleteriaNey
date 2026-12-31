@@ -159,6 +159,22 @@
   color: var(--tinta);
   font-weight: 800;
 }
+.forma-propia .forma-boton { padding-inline: 13px; }
+.forma .tiendas-titulo { margin: 20px 0 8px; font-size: 0.9rem; font-weight: 700; }
+.tiendas { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tiendas li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 2px solid var(--blanco);
+  border-radius: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.tiendas li:has(img) { padding-left: 7px; }
+.tiendas img { width: 28px; height: 28px; border-radius: 7px; object-fit: contain; }
 .telefono {
   align-self: end;
   width: 158px;

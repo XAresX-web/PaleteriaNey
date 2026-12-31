@@ -1,0 +1,26 @@
+/* Hojas chicas: instalar y confirmar envío */
+.hojita {
+  width: min(520px, 100%); max-width: none; max-height: 92dvh; margin: auto auto 0;
+  padding: 28px 22px calc(22px + env(safe-area-inset-bottom, 0px));
+  border: 0; border-radius: 28px 28px 0 0; background: var(--blanco); color: var(--tinta); overflow-y: auto;
+}
+.hojita::backdrop { background: rgb(22 10 16 / 0.6); }
+.hojita[open] { animation: subir-hojita 0.25s ease-out; }
+@keyframes subir-hojita { from { translate: 0 40px; opacity: 0; } }
+.hojita h2 { font: 400 2rem/1.1 var(--titulos); text-wrap: balance; }
+.hojita h2:focus { outline: none; box-shadow: none; }
+.hojita > p { margin-top: 8px; color: var(--suave); }
+.boton {
+  display: grid; place-items: center; width: 100%; min-height: 54px; margin-top: 12px; padding: 8px 18px;
+  border: 0; border-radius: 18px; background: var(--tinta); color: var(--blanco); font-weight: 800; text-align: center; text-decoration: none;
+}
+.boton.claro { background: var(--campo); color: var(--tinta); }
+.hojita > p + .boton { margin-top: 20px; }
+.pasos { margin: 18px 0 20px; padding: 0; list-style: none; }
+.pasos li { display: flex; align-items: center; gap: 16px; padding-block: 12px; border-bottom: 1px solid var(--linea); }
+.pasos li:last-child { border: 0; }
+.pasos svg { flex: none; width: 52px; height: 52px; padding: 12px; border-radius: 16px; background: var(--rosa); fill: none; stroke: currentColor; stroke-width: 2.200; stroke-linecap: round; stroke-linejoin: round; }
+.pasos img { flex: none; width: 52px; height: 52px; border-radius: 14px; }
+.pasos p { font-weight: 600; line-height: 1.35; }
+.qr { display: block; width: 220px; height: 220px; margin: 14px auto; }
+@media (min-width: 700px) { .hojita { margin: auto; border-radius: 28px; } }

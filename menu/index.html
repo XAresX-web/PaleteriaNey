@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <base href="/">
+  <title>Menú y precios | Paletería Ney, Santa Anita, Tlaquepaque</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Menú con precios de Paletería Ney: paletas de agua y de leche, nieves, aguas frescas, tostilocos, fresas con crema y congelados. Santa Anita, Tlaquepaque.">
+  <meta name="theme-color" content="#f9c0df">
+  <link rel="canonical" href="https://heladosney.com/menu">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="Paletería Ney">
+  <meta property="og:url" content="https://heladosney.com/menu">
+  <meta property="og:title" content="Menú y precios de Paletería Ney">
+  <meta property="og:description" content="Paletas, nieves, aguas frescas y snacks con sus precios.">
+  <meta property="og:image" content="https://heladosney.com/img/compartir.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/menu/menu.css">
+</head>
+<body>
+  <header class="cabeza">
+    <a class="cabeza-logo" href="/" aria-label="Paletería Ney, inicio">
+      <img src="/img/logo/emblema.svg" alt="" width="327" height="428">
+      <img src="/img/logo/ney.svg" alt="" width="328" height="226">
+    </a>
+    <h1>Menú</h1>
+  </header>
+  <nav class="saltos" id="saltos" aria-label="Categorías"></nav>
+  <!-- menu/menu.js lo llena con los productos y precios de js/datos.js -->
+  <main id="menu"><noscript>Activa JavaScript para ver el menú, o escríbenos al 392 102 4214.</noscript></main>
+  <a class="pedir" href="/#sabores">Armar mi pedido</a>
+
+  <!-- Lo que sale al imprimir: todo el menú en una hoja carta -->
+  <section class="hoja" id="hoja" aria-hidden="true"></section>
+
+  <script src="/js/datos.js" defer></script>
+  <script src="/menu/menu.js" defer></script>
+</body>
+</html>

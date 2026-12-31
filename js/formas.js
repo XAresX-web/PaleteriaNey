@@ -120,7 +120,13 @@
   });
 
   // ---------- 3. La app de Ney ----------
-  el("avisame").href = NEY.enlaceWhatsApp(`Hola, ${n.nombre}. Avísenme cuando salga la app, por favor.`);
+  // El logo oficial de cada tienda aparece solo cuando su archivo está en img/apps/
+  for (const t of document.querySelectorAll(".tiendas [data-logo]")) {
+    const logo = new Image();
+    logo.alt = "";
+    logo.onload = () => t.prepend(logo);
+    logo.src = t.dataset.logo;
+  }
   const mini = ["a-mango-chamoy", "l-oreo", "n-fresa", "s-tostilocos"].map(NEY.producto).filter(Boolean);
   const estrella = NEY.producto("n-chicle") || NEY.productos[0];
   const pantallas = el("pantallas");

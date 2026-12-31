@@ -1,0 +1,81 @@
+{
+  "id": "/app",
+  "name": "Helados Ney",
+  "short_name": "Helados Ney",
+  "description": "Pide paletas, nieves, aguas frescas y snacks de Paletería Ney en Santa Anita, Tlaquepaque.",
+  "lang": "es-MX",
+  "dir": "ltr",
+  "start_url": "/app",
+  "scope": "/app",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f9c0df",
+  "theme_color": "#ffffff",
+  "categories": [
+    "food",
+    "shopping"
+  ],
+  "icons": [
+    {
+      "src": "/img/logo/icono-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/logo/icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/logo/icono-adaptable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ver el menú",
+      "url": "/app?ir=menu",
+      "icons": [
+        {
+          "src": "/img/logo/icono-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Repetir un pedido",
+      "url": "/app?ir=historial",
+      "icons": [
+        {
+          "src": "/img/logo/icono-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/app/capturas/inicio.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Inicio con favoritos y último pedido"
+    },
+    {
+      "src": "/app/capturas/menu.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Menú completo con buscador"
+    },
+    {
+      "src": "/app/capturas/pedido.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Tu pedido listo para enviar"
+    }
+  ]
+}

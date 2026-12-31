@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <base href="/">
+  <title>App de Paletería Ney | Pide paletas y nieves</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Instala gratis la app de Paletería Ney: arma tu pedido, guarda tus favoritos y repite lo de siempre. Santa Anita, Tlaquepaque.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Helados Ney">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="canonical" href="https://heladosney.com/app">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Paletería Ney">
+  <meta property="og:url" content="https://heladosney.com/app">
+  <meta property="og:title" content="La app de Paletería Ney">
+  <meta property="og:description" content="Arma tu pedido, guarda tus favoritos y repite lo de siempre. Se instala gratis.">
+  <meta property="og:image" content="https://heladosney.com/img/compartir.jpg">
+  <link rel="manifest" href="/app/manifest.json">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pedido.css">
+  <link rel="stylesheet" href="/css/opciones.css">
+  <link rel="stylesheet" href="/app/instalar.css">
+  <link rel="stylesheet" href="/app/app.css">
+</head>
+<body class="es-app">
+  <main>
+    <!-- Inicio -->
+    <section class="vista" id="v-inicio" aria-labelledby="t-inicio">
+      <header class="arriba">
+        <img src="/img/logo/emblema.svg" alt="" width="327" height="428">
+        <h1 id="t-inicio" tabindex="-1">Hola</h1>
+        <button type="button" class="estado" data-ir="tienda" data-estado></button>
+      </header>
+      <div class="invita" id="invita" hidden>
+        <img src="/img/logo/icono-192.png" alt="" width="192" height="192">
+        <p><b>Instala la app</b>Gratis, sin tienda y sin registro.</p>
+        <button type="button" data-instalar>Instalar</button>
+        <button type="button" class="cerrar-invita" id="cerrar-invita" aria-label="Ahora no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="carrusel" id="carrusel"></div>
+      <div id="repetir"></div>
+      <div id="favoritos"></div>
+      <h2>Menú</h2>
+      <div class="mosaico" id="mosaico"></div>
+      <button type="button" class="sorpresa" id="sorpresa"><span><b>¿No te decides?</b>Toca y te sale uno al azar</span><img src="/img/miniaturas/n-chicle.webp" alt=""></button>
+    </section>
+
+    <!-- Menú -->
+    <section class="vista" id="v-menu" aria-labelledby="t-menu" hidden>
+      <header class="arriba"><h1 id="t-menu" tabindex="-1">Menú</h1></header>
+      <div class="fija">
+        <label class="buscar"><span class="oculto">Buscar en el menú</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 5 5"/></svg>
+          <input type="search" id="buscar" placeholder="Busca un sabor o antojo" autocomplete="off" enterkeyhint="search"></label>
+        <nav class="chips" id="chips" aria-label="Categorías"></nav>
+      </div>
+      <div id="lista-menu"></div>
+      <p class="vacio" id="sin-resultados" hidden>No encontramos ese antojo. Prueba con otra palabra.</p>
+    </section>
+
+    <!-- Pedido -->
+    <section class="vista" id="v-pedido" aria-labelledby="t-pedido" hidden>
+      <header class="arriba"><h1 id="t-pedido" tabindex="-1">Tu pedido</h1><button type="button" class="enlace" id="vaciar">Vaciar</button></header>
+      <div class="vacio" id="pedido-vacio">
+        <img src="/img/miniaturas/a-mango-chamoy.webp" alt="">
+        <p>Todavía no agregas nada.</p>
+        <button type="button" class="boton" data-ir="menu">Ver el menú</button>
+      </div>
+      <div id="pedido-lleno">
+        <ul class="lista" id="renglones"></ul>
+        <fieldset class="modo">
+          <legend>¿Cómo lo quieres?</legend>
+          <label><input type="radio" name="entrega" value="recoger"><span>Paso a recoger</span></label>
+          <label><input type="radio" name="entrega" value="domicilio"><span>A domicilio</span></label>
+        </fieldset>
+        <div id="a-domicilio" hidden>
+          <label for="direccion">Tu dirección</label>
+          <textarea id="direccion" rows="3" maxlength="400" autocomplete="street-address" placeholder="Calle, número, colonia y referencias"></textarea>
+          <button type="button" class="boton claro" id="ubicarme">Agregar mi ubicación</button>
+          <p class="ayuda" id="ubicacion-aviso" role="status">La tarifa de envío te la confirmamos por WhatsApp, según tu ubicación.</p>
+        </div>
+        <label for="nombre">Tu nombre</label>
+        <input id="nombre" type="text" maxlength="60" autocomplete="name">
+        <label for="nota">Nota para tu pedido (opcional)</label>
+        <textarea id="nota" rows="2" maxlength="300" placeholder="Por ejemplo: paso a las 6"></textarea>
+        <p class="ayuda" data-estado-largo></p>
+        <button type="button" class="enlace" id="copiar">Copiar pedido como texto</button>
+        <div class="pagar">
+          <p><span>Total<small id="mas-envio" hidden>más el envío</small></span><b id="total"></b></p>
+          <a class="enviar" id="enviar" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Historial -->
+    <section class="vista" id="v-historial" aria-labelledby="t-historial" hidden>
+      <header class="arriba"><h1 id="t-historial" tabindex="-1">Historial</h1></header>
+      <div id="lista-historial"></div>
+    </section>
+
+    <!-- Tienda -->
+    <section class="vista" id="v-tienda" aria-labelledby="t-tienda" hidden>
+      <header class="arriba"><h1 id="t-tienda" tabindex="-1">Tienda</h1></header>
+      <div id="datos-tienda"></div>
+    </section>
+  </main>
+
+  <nav class="tabs vidrio" id="tabs" aria-label="Secciones">
+    <button type="button" data-ir="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8.500H4z"/><path d="M9.500 19.500v-5h5v5"/></svg>Inicio</button>
+    <button type="button" data-ir="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.500h8a1.500 1.500 0 0 1 1.500 1.500v11h-11V5A1.500 1.500 0 0 1 8 3.500zM12 16v5"/></svg>Menú</button>
+    <button type="button" data-ir="pedido" id="tab-pedido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.500h14l-1 11.500H6z"/><path d="M8.500 8.500V7a3.500 3.500 0 0 1 7 0v1.500"/></svg>Pedido<i id="cuenta" hidden></i></button>
+    <button type="button" data-ir="historial"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5.500l3.500 2"/></svg>Historial</button>
+    <button type="button" data-ir="tienda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/></svg>Tienda</button>
+  </nav>
+
+  <!-- Elegir tamaño, toppings o qué quitar: js/opciones.js -->
+  <dialog class="opciones" id="opciones" aria-labelledby="opciones-nombre">
+    <div class="opciones-cuerpo" id="opciones-cuerpo">
+      <div class="opciones-cabeza" id="opciones-cabeza">
+        <img id="opciones-img" alt="">
+        <div><p id="opciones-tipo"></p><h2 id="opciones-nombre" tabindex="-1"></h2></div>
+        <button type="button" class="redondo" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      </div>
+      <form id="opciones-forma"></form>
+    </div>
+    <div class="opciones-pie">
+      <div class="cantidad">
+        <button type="button" id="opciones-menos" aria-label="Uno menos">−</button>
+        <output id="opciones-n">1</output>
+        <button type="button" id="opciones-mas" aria-label="Uno más">+</button>
+      </div>
+      <button type="button" class="enviar" id="opciones-agregar">Agregar</button>
+    </div>
+  </dialog>
+
+  <!-- Al volver de WhatsApp -->
+  <dialog class="hojita" id="confirmar" aria-labelledby="confirmar-titulo">
+    <h2 id="confirmar-titulo" tabindex="-1">¿Ya enviaste tu pedido?</h2>
+    <p>Queda confirmado cuando te respondamos por WhatsApp.</p>
+    <button type="button" class="boton" id="si-enviado">Sí, ya lo envié</button>
+    <button type="button" class="boton claro" data-cerrar>Todavía no</button>
+  </dialog>
+
+  <div class="globo" id="globo" role="status"></div>
+
+  <script src="/js/datos.js" defer></script>
+  <script src="/app/estado.js" defer></script>
+  <script src="/js/pedido.js" defer></script>
+  <script src="/js/opciones.js" defer></script>
+  <script src="/app/instalar.js" defer></script>
+  <script src="/app/app.js" defer></script>
+</body>
+</html>
