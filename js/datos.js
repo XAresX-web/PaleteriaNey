@@ -29,7 +29,8 @@ NEY.negocio = {
   apps: [
     {
       nombre: "Rappi",
-      enlace: "",
+      enlace:
+        "https://www.rappi.com.mx/restaurantes/delivery/722216-paleteria-ney?utm_source=app&utm_medium=dee-plink&utm_campaign=share",
       logo: "img/apps/rappi.png",
       dibujo: "mochila",
       color: "#ffd23f",
