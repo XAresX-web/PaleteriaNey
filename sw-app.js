@@ -3,11 +3,12 @@
    Solo actúa en heladosney.com/app; no toca la página principal ni el menú.
    Páginas, precios y estilos: siempre busca lo más nuevo y, si no hay señal, usa lo guardado.
    Imágenes y fuentes: usa lo guardado y las renueva por detrás. */
-const CAJA = "ney-app-1";
+const CAJA = "ney-app-2";
 const BASE = [
-  "/app", "/app/manifest.json", "/app/app.css", "/app/instalar.css", "/app/estado.js", "/app/instalar.js", "/app/app.js",
+  "/app", "/app/manifest.json", "/app/app.css", "/app/instalar.css", "/app/estado.js", "/app/instalar.js", "/app/app.js", "/app/compra.js", "/app/ajustes.js",
   "/css/base.css", "/css/pedido.css", "/css/opciones.css", "/js/datos.js", "/js/pedido.js", "/js/opciones.js",
   "/fonts/anton.woff2", "/fonts/manrope.woff2", "/img/logo/emblema.svg", "/img/logo/icono-192.png",
+  "/img/reparto/local.webp", "/img/reparto/moto.webp", "/img/reparto/bolsa.webp",
 ];
 
 /* El navegador no acepta guardar una respuesta redirigida tal cual */

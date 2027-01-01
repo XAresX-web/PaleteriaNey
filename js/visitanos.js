@@ -20,6 +20,13 @@
     + encodeURIComponent(direccion);
   poner("horario").innerHTML = NEY.horario
     .map((t) => `<span>${t.texto}</span><span>${hora(t.abre)} a ${hora(t.cierra)}</span>`).join("");
+  // Días especiales de las próximas dos semanas (NEY.especiales, en js/datos.js)
+  const enZona = (ms) => new Intl.DateTimeFormat("en-CA", { timeZone: n.zonaHoraria }).format(ms);
+  const especiales = (NEY.especiales || []).filter((e) => e.fecha >= enZona(Date.now()) && e.fecha <= enZona(Date.now() + 14 * 864e5));
+  for (const e of especiales) {
+    const dia = new Intl.DateTimeFormat("es-MX", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }).format(new Date(`${e.fecha}T12:00:00Z`));
+    poner("horario").insertAdjacentHTML("beforeend", `<span><b>${dia[0].toUpperCase()}${dia.slice(1)}</b></span><span><b>${e.abre && e.cierra ? `${hora(e.abre)} a ${hora(e.cierra)}` : "Cerrado"}</b></span>`);
+  }
   poner("telefono").textContent = n.telefono;
   poner("llamar").href = `tel:+${n.whatsapp}`;
   poner("whatsapp").href = NEY.enlaceWhatsApp(`Hola, ${n.nombre}.`);
@@ -54,6 +61,15 @@
       opens: t.abre,
       closes: t.cierra,
     })),
+    ...(especiales.length && {
+      specialOpeningHoursSpecification: especiales.map((e) => ({
+        "@type": "OpeningHoursSpecification",
+        validFrom: e.fecha,
+        validThrough: e.fecha,
+        opens: e.abre || "00:00",
+        closes: e.cierra || "00:00",
+      })),
+    }),
     hasMenu: {
       "@type": "Menu",
       name: "Menú",

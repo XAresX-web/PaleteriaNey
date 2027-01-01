@@ -1,6 +1,6 @@
 "use strict";
 /* Abierto o cerrado, con la hora de la heladería (no la del visitante).
-   No toma en cuenta días festivos. Hace el mismo cálculo que js/horario.js de la página. */
+   Los días festivos salen de NEY.especiales, en js/datos.js. Hace el mismo cálculo que js/horario.js de la página. */
 (() => {
   // "16:00" -> "4:00 p. m."
   const hora = (h24) => {
@@ -22,15 +22,22 @@
     return [h && `${h} h`, m && `${m} min`].filter(Boolean).join(" ").replaceAll(" ", "\u00a0");
   };
 
+  /* Turno de una fecha "2027-01-01": primero los días especiales, luego el horario normal */
+  const turnoDe = (dia) => {
+    const e = (NEY.especiales || []).find((x) => x.fecha === dia);
+    if (e) return e.abre && e.cierra ? { texto: e.motivo || "Horario especial", abre: e.abre, cierra: e.cierra } : null;
+    return NEY.horario.find((t) => t.dias.includes(new Date(`${dia}T12:00:00Z`).getUTCDay()));
+  };
+
   NEY.estadoAhora = (fecha = new Date()) => {
     const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
-      timeZone: NEY.negocio.zonaHoraria, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+      timeZone: NEY.negocio.zonaHoraria, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
     }).formatToParts(fecha).map((x) => [x.type, x.value]));
-    const dia = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday);
+    const diaMas = (d) => new Date(Date.UTC(p.year, p.month - 1, Number(p.day) + d)).toISOString().slice(0, 10);
     const ahora = p.hour * 60 + Number(p.minute);
 
-    for (let d = 0; d <= 7; d++) {
-      const turno = NEY.horario.find((t) => t.dias.includes((dia + d) % 7));
+    for (let d = 0; d <= 14; d++) {
+      const turno = turnoDe(diaMas(d));
       if (!turno) continue;
       const abre = minutos(turno.abre);
       const cierra = minutos(turno.cierra);
@@ -46,7 +53,7 @@
           corto: faltan <= 30 ? `Cierra en ${duracion(faltan)}` : "Abierto",
         };
       }
-      const cuando = d === 0 ? "hoy" : d === 1 ? "mañana" : `el ${DIAS[(dia + d) % 7]}`;
+      const cuando = d === 0 ? "hoy" : d === 1 ? "mañana" : `el ${DIAS[new Date(`${diaMas(d)}T12:00:00Z`).getUTCDay()]}`;
       const faltan = d * 1440 + abre - ahora;
       return {
         abierto: false,
@@ -68,5 +75,18 @@
       if (NEY.estadoAhora(f)?.abierto) return f;
     }
     return null;
+  };
+
+  /* Horas para programar un pedido, cada 30 min, en el turno actual o el siguiente */
+  NEY.horasPedido = (fecha = new Date()) => {
+    const e = NEY.estadoAhora(fecha);
+    if (!e) return { cuando: "", horas: [] };
+    const abre = minutos(e.turno.abre);
+    const cierra = minutos(e.turno.cierra);
+    const p = new Intl.DateTimeFormat("en-GB", { timeZone: NEY.negocio.zonaHoraria, hour: "2-digit", minute: "2-digit" }).format(fecha);
+    let m = e.abierto ? Math.max(abre, Math.ceil((minutos(p) + 30) / 30) * 30) : abre + 30;
+    const horas = [];
+    for (; m <= cierra - 15; m += 30) horas.push(hora(`${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`));
+    return { cuando: e.abierto ? "hoy" : e.titulo.match(/^Abrimos (.+?) a las/)?.[1] || "", horas };
   };
 })();

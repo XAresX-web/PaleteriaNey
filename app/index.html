@@ -34,21 +34,27 @@
     <!-- Inicio -->
     <section class="vista" id="v-inicio" aria-labelledby="t-inicio">
       <header class="arriba">
-        <img src="/img/logo/emblema.svg" alt="" width="327" height="428">
-        <h1 id="t-inicio" tabindex="-1">Hola</h1>
+        <button type="button" class="destino" data-entrega>
+          <img src="/img/logo/emblema.svg" alt="" width="327" height="428">
+          <span><small data-destino-modo></small><b data-destino></b></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
         <button type="button" class="estado" data-ir="tienda" data-estado></button>
       </header>
+      <h1 id="t-inicio" tabindex="-1">¿Qué se te antoja?</h1>
+      <button type="button" class="buscar buscar-falso" id="ir-a-buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 5 5"/></svg>Busca un sabor o antojo</button>
+      <div id="activo"></div>
+      <nav class="categorias" id="mosaico" aria-label="Categorías"></nav>
+      <div class="carrusel" id="carrusel"></div>
+      <div id="repetir"></div>
       <div class="invita" id="invita" hidden>
         <img src="/img/logo/icono-192.png" alt="" width="192" height="192">
         <p><b>Instala la app</b>Gratis, sin tienda y sin registro.</p>
         <button type="button" data-instalar>Instalar</button>
         <button type="button" class="cerrar-invita" id="cerrar-invita" aria-label="Ahora no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       </div>
-      <div class="carrusel" id="carrusel"></div>
-      <div id="repetir"></div>
       <div id="favoritos"></div>
-      <h2>Menú</h2>
-      <div class="mosaico" id="mosaico"></div>
+      <div id="filas"></div>
       <button type="button" class="sorpresa" id="sorpresa"><span><b>¿No te decides?</b>Toca y te sale uno al azar</span><img src="/img/miniaturas/n-chicle.webp" alt=""></button>
     </section>
 
@@ -75,33 +81,39 @@
       </div>
       <div id="pedido-lleno">
         <ul class="lista" id="renglones"></ul>
-        <fieldset class="modo">
-          <legend>¿Cómo lo quieres?</legend>
-          <label><input type="radio" name="entrega" value="recoger"><span>Paso a recoger</span></label>
-          <label><input type="radio" name="entrega" value="domicilio"><span>A domicilio</span></label>
-        </fieldset>
-        <div id="a-domicilio" hidden>
-          <label for="direccion">Tu dirección</label>
-          <textarea id="direccion" rows="3" maxlength="400" autocomplete="street-address" placeholder="Calle, número, colonia y referencias"></textarea>
-          <button type="button" class="boton claro" id="ubicarme">Agregar mi ubicación</button>
-          <p class="ayuda" id="ubicacion-aviso" role="status">La tarifa de envío te la confirmamos por WhatsApp, según tu ubicación.</p>
-        </div>
+        <button type="button" class="enlace" data-ir="menu">Agregar más productos</button>
+        <div id="sugeridos"></div>
+
+        <h2>Entrega</h2>
+        <button type="button" class="dato" data-entrega>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/></svg>
+          <span><b data-destino-modo></b><small data-destino-largo></small></span><u>Cambiar</u>
+        </button>
+        <label class="dato">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5.500l3.500 2"/></svg>
+          <span><b>¿Para qué hora?</b><select id="hora"></select></span>
+        </label>
+
+        <h2 id="t-pago">Pago</h2>
+        <fieldset class="modo" id="pagos"><legend class="oculto">Forma de pago</legend></fieldset>
+        <div id="con-cambio"><label for="cambio">¿Con cuánto pagas? (opcional)</label><input id="cambio" type="text" inputmode="numeric" maxlength="6" placeholder="Por ejemplo: 200"></div>
+
+        <h2>Tus datos</h2>
         <label for="nombre">Tu nombre</label>
         <input id="nombre" type="text" maxlength="60" autocomplete="name">
         <label for="nota">Nota para tu pedido (opcional)</label>
-        <textarea id="nota" rows="2" maxlength="300" placeholder="Por ejemplo: paso a las 6"></textarea>
+        <textarea id="nota" rows="2" maxlength="300" placeholder="Por ejemplo: toca el timbre"></textarea>
+
+        <dl class="cuentas" id="cuentas"></dl>
         <p class="ayuda" data-estado-largo></p>
         <button type="button" class="enlace" id="copiar">Copiar pedido como texto</button>
-        <div class="pagar">
-          <p><span>Total<small id="mas-envio" hidden>más el envío</small></span><b id="total"></b></p>
-          <a class="enviar" id="enviar" target="_blank" rel="noopener">Enviar por WhatsApp</a>
-        </div>
+        <div class="enviar-fijo"><a class="enviar" id="enviar" target="_blank" rel="noopener"></a></div>
       </div>
     </section>
 
     <!-- Historial -->
     <section class="vista" id="v-historial" aria-labelledby="t-historial" hidden>
-      <header class="arriba"><h1 id="t-historial" tabindex="-1">Historial</h1></header>
+      <header class="arriba"><h1 id="t-historial" tabindex="-1">Mis pedidos</h1></header>
       <div id="lista-historial"></div>
     </section>
 
@@ -112,11 +124,14 @@
     </section>
   </main>
 
+  <!-- Resumen siempre a la mano mientras se elige -->
+  <button type="button" class="barra-pedido" id="barra" data-ir="pedido" hidden><i id="barra-n"></i>Ver mi pedido<b id="barra-total"></b></button>
+
   <nav class="tabs vidrio" id="tabs" aria-label="Secciones">
     <button type="button" data-ir="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8.500H4z"/><path d="M9.500 19.500v-5h5v5"/></svg>Inicio</button>
     <button type="button" data-ir="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.500h8a1.500 1.500 0 0 1 1.500 1.500v11h-11V5A1.500 1.500 0 0 1 8 3.500zM12 16v5"/></svg>Menú</button>
-    <button type="button" data-ir="pedido" id="tab-pedido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.500h14l-1 11.500H6z"/><path d="M8.500 8.500V7a3.500 3.500 0 0 1 7 0v1.500"/></svg>Pedido<i id="cuenta" hidden></i></button>
-    <button type="button" data-ir="historial"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5.500l3.500 2"/></svg>Historial</button>
+    <button type="button" data-ir="pedido" id="tab-pedido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.500h14l-1 11.500H6z"/><path d="M8.500 8.500V7a3.500 3.500 0 0 1 7 0v1.500"/></svg>Carrito<i id="cuenta" hidden></i></button>
+    <button type="button" data-ir="historial"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5.500l3.500 2"/></svg>Pedidos</button>
     <button type="button" data-ir="tienda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/></svg>Tienda</button>
   </nav>
 
@@ -140,6 +155,38 @@
     </div>
   </dialog>
 
+  <!-- A dónde va el pedido -->
+  <dialog class="hojita" id="entrega" aria-labelledby="entrega-titulo">
+    <h2 id="entrega-titulo" tabindex="-1">¿Cómo lo quieres?</h2>
+    <fieldset class="modo"><legend class="oculto">Forma de entrega</legend>
+      <label><input type="radio" name="entrega" value="domicilio"><span>A domicilio</span></label>
+      <label><input type="radio" name="entrega" value="recoger"><span>Paso por él</span></label>
+    </fieldset>
+    <div id="en-local" hidden><img src="/img/reparto/local.webp" alt=""><p id="local-direccion"></p></div>
+    <div id="en-casa" hidden>
+      <ul class="direcciones" id="direcciones"></ul>
+      <button type="button" class="enlace" id="nueva-direccion">Agregar otra dirección</button>
+      <form id="forma-direccion" hidden>
+        <fieldset class="modo tres"><legend class="oculto">Tipo de lugar</legend>
+          <label><input type="radio" name="tipo" value="Casa" checked><span>Casa</span></label>
+          <label><input type="radio" name="tipo" value="Trabajo"><span>Trabajo</span></label>
+          <label><input type="radio" name="tipo" value="Otra"><span>Otra</span></label>
+        </fieldset>
+        <label for="d-calle">Calle y número</label>
+        <input id="d-calle" type="text" maxlength="90" autocomplete="address-line1" required>
+        <label for="d-colonia">Colonia o fraccionamiento</label>
+        <input id="d-colonia" type="text" maxlength="60" autocomplete="address-line2" required>
+        <label for="d-referencias">Referencias (opcional)</label>
+        <input id="d-referencias" type="text" maxlength="120" placeholder="Por ejemplo: portón blanco">
+        <div id="d-zonas" hidden><label for="d-zona">Zona de reparto</label><select id="d-zona"></select></div>
+        <button type="button" class="enlace" id="ubicarme">Agregar mi ubicación en el mapa</button>
+        <p class="ayuda" id="ubicacion-aviso" role="status"></p>
+        <button type="submit" class="boton">Guardar dirección</button>
+      </form>
+    </div>
+    <button type="button" class="boton" id="entrega-lista" data-cerrar>Listo</button>
+  </dialog>
+
   <!-- Al volver de WhatsApp -->
   <dialog class="hojita" id="confirmar" aria-labelledby="confirmar-titulo">
     <h2 id="confirmar-titulo" tabindex="-1">¿Ya enviaste tu pedido?</h2>
@@ -152,9 +199,11 @@
 
   <script src="/js/datos.js" defer></script>
   <script src="/app/estado.js" defer></script>
+  <script src="/app/ajustes.js" defer></script>
   <script src="/js/pedido.js" defer></script>
   <script src="/js/opciones.js" defer></script>
   <script src="/app/instalar.js" defer></script>
   <script src="/app/app.js" defer></script>
+  <script src="/app/compra.js" defer></script>
 </body>
 </html>
