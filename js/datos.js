@@ -754,3 +754,5 @@ NEY.textoSobre = (hex) => {
   const luz = 0.2126 * r + 0.7152 * g + 0.0722 * b;
   return 1.05 / (luz + 0.05) > (luz + 0.05) / 0.057 ? "#ffffff" : "#160a10";
 };
+
+NEY.especiales = [{ fecha: "2027-01-01", motivo: "Año Nuevo" }];
